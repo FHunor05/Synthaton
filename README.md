@@ -1,4 +1,4 @@
-# Synthaton v2.0
+# Synthaton 
 
 **Synthaton** is a custom Domain-Specific Language (DSL), compiler frontend, and AST-walking audio synthesis interpreter written in **pure Python 3** with **zero external dependencies**. It parses human-readable musical scores (`.syn`) into a typed Abstract Syntax Tree (AST), performs context-sensitive semantic verification, and renders multi-track **44.1 kHz, 16-bit PCM `.wav`** audio directly from the AST using a custom Digital Signal Processing (DSP) engine.
 
