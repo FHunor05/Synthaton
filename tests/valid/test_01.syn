@@ -1,0 +1,29 @@
+// Test 01: Game of Thrones Main Theme (C minor)
+tempo 168;
+output "output/test_01_got.wav";
+
+pattern ost_cm {
+    G3:quarter(70); C3:quarter(65); Eb3:eighth(62); F3:eighth(62);
+}
+
+pattern theme {
+    G4:half.(95); C4:half.(90);
+    Eb4:eighth(90); F4:eighth(90); G4:half(95);
+    C4:half(90); Eb4:eighth(85); F4:eighth(85);
+    D4:half.(95); D4:half.(75);
+}
+
+track "Cello" wave: saw env: pad {
+    play theme;
+    transpose +12 { play theme; }
+}
+
+track "Strings" wave: triangle env: pluck {
+    repeat 16 { play ost_cm; }
+}
+
+track "Drums" wave: noise env: pluck {
+    repeat 16 {
+        C2:eighth(40); rest:eighth; C2:eighth(25); rest:eighth; C2:eighth(30); rest:eighth;
+    }
+}

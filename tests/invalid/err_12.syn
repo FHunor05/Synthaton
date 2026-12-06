@@ -1,0 +1,5 @@
+// Error 12: Semantic Error - Reference to undefined pattern
+tempo 120;
+track "Missing Pattern" wave: sine {
+    play nonexistent_motif;
+}

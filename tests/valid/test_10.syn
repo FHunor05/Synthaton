@@ -1,0 +1,312 @@
+// Test 10: John Williams - Duel of the Fates (4-Voice Sheet Music Transcription, A minor)
+// Faithful bar-by-bar transcription of Sections A-H (Arr. Jorge Benayas - Ester Lopez)
+tempo 65;
+output "output/test_10_duel_of_fates.wav";
+
+// ============================================================================
+// SECTION A (Bars 1-4, tempo 65, f)
+// ============================================================================
+
+pattern voz1_a {
+    E5:eighth(90); E5:half.(92); rest:eighth;
+    E5:eighth(90); E5:half.(92); rest:eighth;
+    G5:eighth(92); G5:half.(95); rest:eighth;
+    chord [A4, E5, A5]:eighth.(96); Ab5:eighth.(96); chord [E5, G5]:half(95); rest:eighth;
+}
+
+pattern voz2_a {
+    C5:eighth(84); C5:half.(86); rest:eighth;
+    C5:eighth(84); B4:half.(86); rest:eighth;
+    E5:eighth(86); E5:half.(88); rest:eighth;
+    D5:eighth.(90); E5:eighth.(90); E5:half(88); rest:eighth;
+}
+
+pattern voz3_a {
+    A4:eighth(84); A4:half.(86); rest:eighth;
+    D5:eighth(84); D5:half.(86); rest:eighth;
+    C5:eighth(86); C5:half.(88); rest:eighth;
+    D5:eighth.(90); C5:eighth.(90); C5:half(88); rest:eighth;
+}
+
+pattern voz4_a {
+    C4:eighth(82); C4:half.(84); rest:eighth;
+    C4:eighth(82); B3:half.(84); rest:eighth;
+    E4:eighth(84); E4:half.(86); rest:eighth;
+    D4:eighth.(88); E4:eighth.(88); E4:half(86); rest:eighth;
+}
+
+// ============================================================================
+// OSTINATO PATTERNS (Voz 3 main ostinato & Section H dynamics)
+// ============================================================================
+
+// Half-bar (2 beats): C5 - D5 - C5 - B4 - A4
+pattern ost_half_mp {
+    C5:eighth(62); D5:eighth(62); C5:sixteenth(60); B4:sixteenth(60); A4:eighth(62);
+}
+
+pattern ost_half_mf {
+    C5:eighth(74); D5:eighth(74); C5:sixteenth(72); B4:sixteenth(72); A4:eighth(74);
+}
+
+pattern ost_half_f {
+    C5:eighth(86); D5:eighth(86); C5:sixteenth(84); B4:sixteenth(84); A4:eighth(86);
+}
+
+pattern ost_half_ff {
+    C5:eighth(98); D5:eighth(98); C5:sixteenth(95); B4:sixteenth(95); A4:eighth(98);
+}
+
+pattern ost_half_p {
+    C5:eighth(48); D5:eighth(48); C5:sixteenth(46); B4:sixteenth(46); A4:eighth(48);
+}
+
+pattern ost_bar_mp { repeat 2 { play ost_half_mp; } }
+pattern ost_bar_mf { repeat 2 { play ost_half_mf; } }
+pattern ost_bar_f  { repeat 2 { play ost_half_f; } }
+pattern ost_bar_ff { repeat 2 { play ost_half_ff; } }
+
+// ============================================================================
+// SECTION B (Bars 5-10, tempo 130, mp)
+// ============================================================================
+
+pattern voz4_b {
+    A3:quarter(68); rest:quarter; rest:half;
+    A3:quarter(68); rest:quarter; rest:half;
+    G3:eighth(68); A3:eighth(68); rest:quarter; rest:half;
+    G3:eighth(68); A3:eighth(68); rest:half; rest:eighth; A3:eighth(68);
+    E3:eighth(70); C4:eighth(70); G3:eighth(70); A3:eighth(70); rest:half;
+    rest:whole;
+}
+
+// ============================================================================
+// SECTION C & D (Bars 11-22, repeated twice)
+// ============================================================================
+
+// 8 bars (32 beats) - Main melody (Voz 1 & Voz 2)
+pattern theme_c {
+    rest:quarter; A4:eighth(82); B4:eighth(82); C5:quarter(86); D5:quarter(86);
+    E4:quarter(80); D5:quarter(86); C5:eighth(82); B4:eighth(82); A4:quarter(82);
+    rest:quarter; A4:eighth(82); B4:eighth(82); C5:quarter(86); D5:quarter(86);
+    E4:quarter(80); D5:quarter(86); C5:eighth(82); B4:eighth(82); A4:quarter(82);
+    rest:quarter; chord [G#4, B4]:eighth(84); A4:eighth(84); B4:quarter(86); C5:quarter(86);
+    E4:quarter(82); D5:quarter(86); C5:eighth(84); B4:eighth(84); A4:quarter(84);
+    rest:quarter; chord [G#4, B4]:eighth(84); A4:eighth(84); B4:quarter(86); C5:quarter(86);
+    E4:quarter(82); D5:quarter(86); C5:eighth(84); B4:eighth(84); chord [G#4, B4]:quarter(86);
+}
+
+// 1 bar (4 beats) - Voz 2 inner pulse (Bars 21-22 & Section G)
+pattern voz2_pulse_mf {
+    repeat 2 { E4:eighth(74); G4:eighth(74); E4:quarter(74); }
+}
+
+pattern voz2_pulse_f {
+    repeat 2 { E4:eighth(86); G4:eighth(86); E4:quarter(86); }
+}
+
+pattern voz2_pulse_ff {
+    repeat 2 { E4:eighth(96); G4:eighth(96); E4:quarter(96); }
+}
+
+// 8 bars (32 beats) - Voz 4 Section C bass
+pattern voz4_c {
+    A3:quarter(72); rest:quarter; rest:half;
+    A3:quarter(72); rest:quarter; rest:half;
+    G3:eighth(72); A3:eighth(72); rest:quarter; rest:half;
+    G3:eighth(72); A3:eighth(72); rest:quarter; rest:half;
+    G3:eighth(72); A3:eighth(72); rest:quarter; rest:half;
+    G3:eighth(72); A3:eighth(72); rest:half; rest:eighth; A3:eighth(72);
+    E3:eighth(75); C4:eighth(75); G3:eighth(75); A3:eighth(75); rest:half;
+    rest:whole;
+}
+
+// 2 bars (8 beats) - Voz 4 driving syncopated bass (Sections D & G)
+pattern voz4_d_pair_mp {
+    G3:eighth(66); A3:eighth(66); rest:quarter; G3:eighth(66); A3:eighth(66); rest:quarter;
+    G3:eighth(66); A3:eighth(66); rest:eighth; A3:eighth(66); B3:eighth(68); G3:eighth(66); rest:quarter;
+}
+
+pattern voz4_d_pair_mf {
+    G3:eighth(76); A3:eighth(76); rest:quarter; G3:eighth(76); A3:eighth(76); rest:quarter;
+    G3:eighth(76); A3:eighth(76); rest:eighth; A3:eighth(76); B3:eighth(78); G3:eighth(76); rest:quarter;
+}
+
+pattern voz4_d_pair_f {
+    G3:eighth(86); A3:eighth(86); rest:quarter; G3:eighth(86); A3:eighth(86); rest:quarter;
+    G3:eighth(86); A3:eighth(86); rest:eighth; A3:eighth(86); B3:eighth(88); G3:eighth(86); rest:quarter;
+}
+
+pattern voz4_d_pair_ff {
+    G3:eighth(96); A3:eighth(96); rest:quarter; G3:eighth(96); A3:eighth(96); rest:quarter;
+    G3:eighth(96); A3:eighth(96); rest:eighth; A3:eighth(96); B3:eighth(98); G3:eighth(96); rest:quarter;
+}
+
+// ============================================================================
+// SECTION E & F (Bars 23-34, Choir Chords & Triplet Stabs)
+// ============================================================================
+
+// 4 bars (16 beats) - Voz 1 Section E phrase
+pattern voz1_e_4 {
+    chord [C5, E5]:eighth(92); chord [C5, E5]:whole(94); chord [C5, E5]:half.(90); rest:eighth;
+    chord [C5, E5]:eighth.(94); chord [B4, D5]:eighth.(94); chord [A4, C5]:whole(94); chord [A4, C5]:half(90); rest:eighth;
+}
+
+// 4 bars (16 beats) - Voz 2 Section E phrase
+pattern voz2_e_4 {
+    chord [E4, A4]:eighth(86); chord [E4, A4]:whole(88); chord [E4, A4]:half.(84); rest:eighth;
+    chord [C5, E5]:eighth.(90); chord [B4, D5]:eighth.(90); chord [A4, C5]:whole(90); chord [A4, C5]:half(86); rest:eighth;
+}
+
+// 2 bars (8 beats) - Voz 1 Section F triplet hits (and Voz 2 bars 31-32)
+pattern voz1_f_2 {
+    repeat 2 { chord [C5, E5]:eighth.(100); chord [C5, E5]:eighth.(100); rest:eighth; }
+    chord [C5, E5]:eighth.(100); chord [C5, E5]:eighth.(100); rest:eighth;
+    chord [D5, E5]:eighth.(100); chord [C5, E5]:eighth.(100); rest:eighth;
+}
+
+// 1 bar (4 beats) - Voz 4 driving 8th-note bass (Sections E & F)
+pattern voz4_ef_bar_f {
+    repeat 2 { G3:eighth(84); A3:eighth(84); E3:eighth(84); A3:eighth(84); }
+}
+
+pattern voz4_ef_bar_ff {
+    repeat 2 { G3:eighth(94); A3:eighth(94); E3:eighth(94); A3:eighth(94); }
+}
+
+// ============================================================================
+// 4 SYNCHRONIZED TRACKS (Total: 58 bars = 4 @ 65 BPM + 54 @ 130 BPM)
+// ============================================================================
+
+track "Voz 1 (Lead & Soprano)" wave: strings env: organ {
+    // Section A (4 bars, 65 BPM)
+    play voz1_a;
+
+    // Section B (6 bars, 130 BPM)
+    tempo 130;
+    repeat 6 { rest:whole; }
+
+    // Section C + D repeated twice (24 bars)
+    repeat 2 {
+        play theme_c;
+        repeat 4 { rest:whole; }
+    }
+
+    // Section E (8 bars)
+    repeat 2 { play voz1_e_4; }
+
+    // Section F (4 bars)
+    repeat 2 { play voz1_f_2; }
+
+    // Section G (8 bars)
+    repeat 4 { rest:whole; }
+    repeat 2 { play ost_bar_f; }
+    repeat 2 { play ost_bar_ff; }
+
+    // Section H (4 bars)
+    play ost_bar_f;
+    rest:whole;
+    rest:whole;
+    play ost_half_ff; rest:half;
+}
+
+track "Voz 2 (Harmony & Alto)" wave: triangle env: organ {
+    // Section A (4 bars, 65 BPM)
+    play voz2_a;
+
+    // Section B (6 bars, 130 BPM)
+    tempo 130;
+    repeat 6 { rest:whole; }
+
+    // Section C + D repeated twice (24 bars)
+    repeat 2 {
+        play theme_c;
+        repeat 2 { rest:whole; }
+        repeat 2 { play voz2_pulse_mf; }
+    }
+
+    // Section E (8 bars)
+    repeat 2 { play voz2_e_4; }
+
+    // Section F (4 bars)
+    play voz1_f_2;
+    repeat 4 { chord [E4, A4]:eighth.(96); chord [E4, A4]:eighth.(96); rest:eighth; }
+
+    // Section G (8 bars)
+    repeat 2 { rest:whole; }
+    repeat 2 { play voz2_pulse_mf; }
+    repeat 2 { play voz2_pulse_f; }
+    repeat 2 { play voz2_pulse_ff; }
+
+    // Section H (4 bars)
+    rest:half; play ost_half_mf;
+    play ost_half_mf; rest:half;
+    rest:whole;
+    play ost_half_ff; rest:half;
+}
+
+track "Voz 3 (Strings Ostinato)" wave: strings env: pluck {
+    // Section A (4 bars, 65 BPM)
+    play voz3_a;
+
+    // Section B (6 bars, 130 BPM)
+    tempo 130;
+    repeat 6 { play ost_bar_mp; }
+
+    // Section C + D repeated twice (24 bars)
+    repeat 2 {
+        repeat 8 { play ost_bar_mp; }
+        repeat 2 { play ost_bar_mf; }
+        repeat 2 { play ost_bar_f; }
+    }
+
+    // Section E (8 bars)
+    repeat 8 { play ost_bar_f; }
+
+    // Section F (4 bars)
+    repeat 4 { play ost_bar_ff; }
+
+    // Section G (8 bars)
+    repeat 2 { play ost_bar_mp; }
+    repeat 2 { play ost_bar_mf; }
+    repeat 2 { play ost_bar_f; }
+    repeat 2 { play ost_bar_ff; }
+
+    // Section H (4 bars)
+    rest:whole;
+    play ost_bar_mp;
+    rest:whole;
+    play ost_half_ff; rest:half;
+}
+
+track "Voz 4 (Cello & Bass 8vb)" wave: strings env: organ {
+    // Section A (4 bars, 65 BPM)
+    play voz4_a;
+
+    // Section B (6 bars, 130 BPM)
+    tempo 130;
+    play voz4_b;
+
+    // Section C + D repeated twice (24 bars)
+    repeat 2 {
+        play voz4_c;
+        play voz4_d_pair_mp;
+        play voz4_d_pair_mf;
+    }
+
+    // Section E (8 bars)
+    repeat 8 { play voz4_ef_bar_f; }
+
+    // Section F (4 bars)
+    repeat 4 { play voz4_ef_bar_ff; }
+
+    // Section G (8 bars)
+    play voz4_d_pair_mp;
+    play voz4_d_pair_mf;
+    play voz4_d_pair_f;
+    play voz4_d_pair_ff;
+
+    // Section H (4 bars - transposed down 1 octave for 8vb clef)
+    rest:whole;
+    rest:half; transpose -12 { play ost_half_p; }
+    transpose -12 { play ost_half_p; } rest:half;
+    transpose -12 { play ost_half_ff; } rest:half;
+}

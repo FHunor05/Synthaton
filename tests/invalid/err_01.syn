@@ -1,0 +1,5 @@
+// Error 01: Lexical Error - Illegal character '@'
+tempo 120;
+track "Bad Char" {
+    C4:quarter @ 80;
+}

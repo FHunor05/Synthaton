@@ -1,0 +1,46 @@
+(* Synthaton v2.0 Formal Grammar (EBNF) - LL(1) compatible *)
+
+(* 1. Program structure: sequence, optional sections, repetition *)
+program         = { config_stmt } , { pattern_def } , track_def , { track_def } ;
+
+(* 2. Global configuration: alternation *)
+config_stmt     = tempo_stmt | output_stmt ;
+tempo_stmt      = "tempo" , INTEGER , ";" ;
+output_stmt     = "output" , STRING , ";" ;
+
+(* 3. Reusable musical pattern: compound structure *)
+pattern_def     = "pattern" , IDENT , "{" , { track_item } , "}" ;
+
+(* 4. Audio track definition: sequence, optional waveform & envelope, compound block *)
+track_def       = "track" , STRING ,
+                  [ "wave" , ":" , waveform ] ,
+                  [ "env" , ":" , envelope ] ,
+                  "{" , { track_item } , "}" ;
+waveform        = "sine" | "square" | "saw" | "triangle" | "strings" | "noise" ;
+envelope        = "organ" | "pluck" | "pad" ;
+
+(* 5. Track statements: alternation *)
+track_item      = repeat_block
+                | transpose_block
+                | tempo_stmt
+                | play_stmt
+                | chord_stmt
+                | rest_stmt
+                | note_stmt ;
+
+(* 6. Nested control blocks: compound structures *)
+repeat_block    = "repeat" , INTEGER , "{" , { track_item } , "}" ;
+transpose_block = "transpose" , [ "+" | "-" ] , INTEGER , "{" , { track_item } , "}" ;
+
+(* 7. Pattern invocation *)
+play_stmt       = "play" , IDENT , ";" ;
+
+(* 8. Note, rest, and chord statements *)
+note_stmt       = NOTE , ":" , duration_expr , [ volume ] , ";" ;
+rest_stmt       = "rest" , ":" , duration_expr , ";" ;
+chord_stmt      = "chord" , "[" , NOTE , { "," , NOTE } , "]" , ":" , duration_expr , [ volume ] , ";" ;
+
+(* 9. Duration (with optional dot) and optional volume *)
+duration_expr   = duration , [ "." ] ;
+duration        = "whole" | "half" | "quarter" | "eighth" | "sixteenth" ;
+volume          = "(" , INTEGER , ")" ;

@@ -1,0 +1,102 @@
+// Test 06: Ludwig van Beethoven - Moonlight Sonata, 3rd Movement (Presto agitato, C# minor)
+tempo 168;
+output "output/test_06_moonlight_3rd.wav";
+
+// --- Bars 1-2: Rising C# minor arpeggio + two sforzando chords (8 beats) ---
+pattern presto_csm {
+    G#2:sixteenth(65); C#3:sixteenth(68); E3:sixteenth(70); G#3:sixteenth(72);
+    C#3:sixteenth(74); E3:sixteenth(76); G#3:sixteenth(78); C#4:sixteenth(80);
+    E3:sixteenth(80); G#3:sixteenth(82); C#4:sixteenth(84); E4:sixteenth(86);
+    G#3:sixteenth(86); C#4:sixteenth(88); E4:sixteenth(90); G#4:sixteenth(92);
+    C#4:sixteenth(92); E4:sixteenth(94); G#4:sixteenth(95); C#5:sixteenth(96);
+    E4:sixteenth(96); G#4:sixteenth(98); C#5:sixteenth(98); E5:sixteenth(100);
+    chord [G#4, C#5, E5, G#5]:eighth(100); rest:eighth;
+    chord [G#4, C#5, E5, G#5]:eighth(100); rest:eighth;
+}
+
+// --- Bars 3-4: Rising G#7 dominant arpeggio + sforzando chords (8 beats) ---
+pattern presto_g7 {
+    G#2:sixteenth(65); C3:sixteenth(68); D#3:sixteenth(70); F#3:sixteenth(72);
+    C3:sixteenth(74); D#3:sixteenth(76); F#3:sixteenth(78); G#3:sixteenth(80);
+    D#3:sixteenth(80); F#3:sixteenth(82); G#3:sixteenth(84); C4:sixteenth(86);
+    F#3:sixteenth(86); G#3:sixteenth(88); C4:sixteenth(90); D#4:sixteenth(92);
+    G#3:sixteenth(92); C4:sixteenth(94); D#4:sixteenth(95); F#4:sixteenth(96);
+    C4:sixteenth(96); D#4:sixteenth(98); F#4:sixteenth(98); G#4:sixteenth(100);
+    chord [C4, D#4, F#4, G#4]:eighth(100); rest:eighth;
+    chord [C4, D#4, F#4, G#4]:eighth(100); rest:eighth;
+}
+
+// --- Bars 5-6: Compressed climax surges (8 beats) ---
+pattern presto_surge {
+    // Bar 5: C#m surge
+    C#4:sixteenth(88); E4:sixteenth(90); G#4:sixteenth(94); C#5:sixteenth(96);
+    E4:sixteenth(92); G#4:sixteenth(95); C#5:sixteenth(98); E5:sixteenth(100);
+    chord [G#4, C#5, E5, G#5]:eighth(100); rest:eighth;
+    chord [G#4, C#5, E5, G#5]:eighth(100); rest:eighth;
+
+    // Bar 6: F#m -> G#7 surge
+    F#4:sixteenth(90); A4:sixteenth(92); C#5:sixteenth(95); F#5:sixteenth(98);
+    A4:sixteenth(94); C#5:sixteenth(96); F#5:sixteenth(98); A5:sixteenth(100);
+    chord [A4, C#5, F#5, A5]:eighth(100); rest:eighth;
+    chord [G#4, C5, D#5, G#5]:eighth(100); rest:eighth;
+}
+
+// --- Bars 7-8: Descending storm run -> C#m resolution (8 beats) ---
+pattern presto_cascade {
+    G#5:sixteenth(98); F#5:sixteenth(95); E5:sixteenth(92); D#5:sixteenth(90);
+    C#5:sixteenth(90); C5:sixteenth(88); C#5:sixteenth(90); D#5:sixteenth(92);
+    E5:sixteenth(94); D#5:sixteenth(92); C#5:sixteenth(90); B4:sixteenth(88);
+    A4:sixteenth(88); G#4:sixteenth(86); F#4:sixteenth(84); E4:sixteenth(82);
+    D#4:sixteenth(84); E4:sixteenth(86); F#4:sixteenth(88); G#4:sixteenth(90);
+    A4:sixteenth(92); G#4:sixteenth(90); F#4:sixteenth(88); D#4:sixteenth(86);
+    chord [C#4, E4, G#4, C#5]:half(100);
+}
+
+// --- Left hand rhythmic drive (1 bar = 4 beats, 2-beat ostinato unit) ---
+pattern lh_csm_pulse {
+    C#2:eighth(72); C#3:eighth(60); C#3:eighth(60); C#3:eighth(60);
+}
+
+pattern lh_g7_pulse {
+    C#2:eighth(72); G#2:eighth(60); G#2:eighth(60); G#2:eighth(60);
+}
+
+// --- Synchronized Tracks (2 cycles = 64 beats) ---
+track "Piano Right" wave: triangle env: pluck {
+    repeat 2 {
+        play presto_csm;
+        play presto_g7;
+        play presto_surge;
+        play presto_cascade;
+    }
+    chord [C#4, G#4, C#5]:whole(100);
+}
+
+track "Piano Left" wave: sine env: pluck {
+    repeat 2 {
+        // Bars 1-2
+        repeat 3 { play lh_csm_pulse; }
+        chord [C#2, G#2, C#3]:eighth(90); rest:eighth;
+        chord [C#2, G#2, C#3]:eighth(90); rest:eighth;
+
+        // Bars 3-4
+        repeat 3 { play lh_g7_pulse; }
+        chord [G#1, D#2, G#2]:eighth(90); rest:eighth;
+        chord [G#1, D#2, G#2]:eighth(90); rest:eighth;
+
+        // Bars 5-6
+        play lh_csm_pulse;
+        chord [C#2, G#2, C#3]:eighth(90); rest:eighth;
+        chord [C#2, G#2, C#3]:eighth(90); rest:eighth;
+        F#2:eighth(75); C#3:eighth(65); C#3:eighth(65); C#3:eighth(65);
+        chord [F#2, A2, C#3]:eighth(90); rest:eighth;
+        chord [G#1, D#2, G#2]:eighth(95); rest:eighth;
+
+        // Bars 7-8
+        chord [C#2, G#2, C#3]:half(75);
+        chord [A1, E2, A2]:half(75);
+        chord [G#1, D#2, G#2]:half(80);
+        chord [C#2, G#2, C#3]:half(95);
+    }
+    chord [C#2, G#2, C#3]:whole(95);
+}

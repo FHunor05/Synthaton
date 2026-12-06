@@ -1,0 +1,30 @@
+// Test 02: Concerning Hobbits - The Shire Theme (D major)
+tempo 104;
+output "output/test_02_shire.wav";
+
+pattern shire_pickup {
+    D4:eighth(80); E4:eighth(85);
+}
+
+track "Tin Whistle" wave: sine env: pad {
+    play shire_pickup;
+    F#4:quarter.(95); A4:eighth(90); F#4:quarter(90); E4:quarter(85);
+    D4:half.(95); rest:quarter;
+    F#4:eighth(85); A4:eighth(90); B4:quarter.(95); D5:eighth(95);
+    C#5:quarter(90); A4:quarter(90); F#4:half(90);
+    G4:eighth(85); F#4:eighth(85); E4:half.(85);
+    play shire_pickup;
+    F#4:quarter.(95); A4:eighth(90); F#4:quarter(90); E4:quarter(85);
+    D4:whole(95);
+}
+
+track "Harp Accompaniment" wave: triangle env: pluck {
+    rest:quarter;
+    chord [D3, F#3, A3]:half(55); chord [A2, E3, A3]:half(55);
+    chord [D3, F#3, A3]:whole(55);
+    chord [G2, B2, D3]:half(55); chord [A2, C#3, E3]:half(55);
+    chord [D3, F#3, A3]:half(55); chord [A2, E3, A3]:half(55);
+    chord [A2, C#3, E3]:half.(55); rest:quarter;
+    chord [D3, F#3, A3]:half(55); chord [A2, E3, A3]:half(55);
+    chord [D3, F#3, A3]:whole(60);
+}

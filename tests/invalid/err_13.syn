@@ -1,0 +1,16 @@
+// Error 13: Semantic Error - Indirect cyclic pattern invocation
+tempo 120;
+
+pattern alpha {
+    C4:quarter;
+    play beta;
+}
+
+pattern beta {
+    G4:quarter;
+    play alpha;
+}
+
+track "Infinite Loop" wave: triangle {
+    play alpha;
+}

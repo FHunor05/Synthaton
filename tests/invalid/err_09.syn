@@ -1,0 +1,5 @@
+// Error 09: Syntax Error - Invalid note duration keyword
+tempo 120;
+track "Bad Duration" wave: saw {
+    C4:third(80);
+}

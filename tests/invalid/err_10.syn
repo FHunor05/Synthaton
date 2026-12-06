@@ -1,0 +1,5 @@
+// Error 10: Syntax Error - Global config statement placed after track definition
+track "Early Track" wave: sine {
+    C4:quarter(80);
+}
+tempo 120;

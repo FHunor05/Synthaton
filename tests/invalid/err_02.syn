@@ -1,0 +1,6 @@
+// Error 02: Lexical Error - Unterminated string literal
+tempo 120;
+output "output/broken.wav;
+track "Lead" {
+    C4:quarter;
+}

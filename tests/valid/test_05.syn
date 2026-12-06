@@ -1,0 +1,524 @@
+// Test 05: Toby "Radiation" Fox - MEGALOVANIA (Super Smash Bros. Ultimate Full Version)
+// Transcribed from 6-page piano arrangement by mastersuperfan (D minor, 120 BPM, 73 bars)
+tempo 120;
+output "output/megalovania_full.wav";
+
+// ============================================================================
+// CORE RIFF PATTERNS (1 bar = 4 beats = 16 sixteenths)
+// ============================================================================
+
+// Last 14 sixteenths of the iconic riff (low register - Intro/Outro)
+pattern riff_tail_low {
+    D4:eighth(86); A3:eighth(84); rest:sixteenth; Ab3:sixteenth(84);
+    rest:sixteenth; G3:sixteenth(84); rest:sixteenth; F3:eighth(86);
+    D3:sixteenth(82); F3:sixteenth(84); G3:sixteenth(86);
+}
+
+// Last 14 sixteenths of the iconic riff (octave lead - Section A)
+pattern riff_tail_oct {
+    chord [D5, D6]:eighth(96); chord [A4, A5]:eighth(92); rest:sixteenth; chord [Ab4, Ab5]:sixteenth(92);
+    rest:sixteenth; chord [G4, G5]:sixteenth(92); rest:sixteenth; chord [F4, F5]:eighth(94);
+    chord [D4, D5]:sixteenth(90); chord [F4, F5]:sixteenth(92); chord [G4, G5]:sixteenth(94);
+}
+
+// Last 14 sixteenths of the iconic riff (single mid register - Section E quiet->mid)
+pattern riff_tail_mid {
+    D5:eighth(80); A4:eighth(78); rest:sixteenth; Ab4:sixteenth(78);
+    rest:sixteenth; G4:sixteenth(78); rest:sixteenth; F4:eighth(80);
+    D4:sixteenth(76); F4:sixteenth(78); G4:sixteenth(80);
+}
+
+// Last 14 sixteenths of the iconic riff (harmonized power chords - Sections E/F)
+pattern riff_tail_chords {
+    chord [D5, F5, D6]:eighth(96); chord [A4, D5, A5]:eighth(94); rest:sixteenth; chord [Ab4, C5, Ab5]:sixteenth(94);
+    rest:sixteenth; chord [G4, Bb4, G5]:sixteenth(94); rest:sixteenth; chord [F4, A4, F5]:eighth(96);
+    chord [D4, F4, D5]:sixteenth(92); chord [F4, A4, F5]:sixteenth(94); chord [G4, Bb4, G5]:sixteenth(96);
+}
+
+// 4-bar solo riff (D -> C -> B -> Bb)
+pattern solo_riff_4 {
+    D3:sixteenth(84); D3:sixteenth(84); play riff_tail_low;
+    C3:sixteenth(84); C3:sixteenth(84); play riff_tail_low;
+    B2:sixteenth(84); B2:sixteenth(84); play riff_tail_low;
+    Bb2:sixteenth(84); Bb2:sixteenth(84); play riff_tail_low;
+}
+
+// 4-bar octave lead riff (Section A)
+pattern sec_a_lead_4 {
+    chord [D4, D5]:sixteenth(94); chord [D4, D5]:sixteenth(94); play riff_tail_oct;
+    chord [C4, C5]:sixteenth(94); chord [C4, C5]:sixteenth(94); play riff_tail_oct;
+    chord [B3, B4]:sixteenth(94); chord [B3, B4]:sixteenth(94); play riff_tail_oct;
+    chord [Bb3, Bb4]:sixteenth(94); chord [Bb3, Bb4]:sixteenth(94); play riff_tail_oct;
+}
+
+// 4-bar full chorded riff (Section F1)
+pattern sec_f1_lead_4 {
+    chord [D4, D5]:sixteenth(96); chord [D4, D5]:sixteenth(96); play riff_tail_chords;
+    chord [C4, C5]:sixteenth(96); chord [C4, C5]:sixteenth(96); play riff_tail_chords;
+    chord [B3, B4]:sixteenth(96); chord [B3, B4]:sixteenth(96); play riff_tail_chords;
+    chord [Bb3, Bb4]:sixteenth(96); chord [Bb3, Bb4]:sixteenth(96); play riff_tail_chords;
+}
+
+// ============================================================================
+// DRIVING BASS PATTERNS (1 bar = 4 beats = 16 sixteenths)
+// ============================================================================
+
+pattern bass_drive_d {
+    chord [D2, D3]:eighth(88); chord [D2, D3]:eighth(86);
+    chord [D2, D3]:sixteenth(86); chord [D2, D3]:sixteenth(86); rest:sixteenth; chord [D2, D3]:sixteenth(86);
+    rest:sixteenth; chord [D2, D3]:sixteenth(86); rest:sixteenth; chord [D2, D3]:sixteenth(86);
+    chord [D2, D3]:sixteenth(86); chord [D2, D3]:sixteenth(86); chord [D2, D3]:eighth(88);
+}
+
+pattern bass_drive_c {
+    chord [C2, C3]:eighth(88); chord [C2, C3]:eighth(86);
+    chord [C2, C3]:sixteenth(86); chord [C2, C3]:sixteenth(86); rest:sixteenth; chord [C2, C3]:sixteenth(86);
+    rest:sixteenth; chord [C2, C3]:sixteenth(86); rest:sixteenth; chord [C2, C3]:sixteenth(86);
+    chord [C2, C3]:sixteenth(86); chord [C2, C3]:sixteenth(86); chord [C2, C3]:eighth(88);
+}
+
+pattern bass_drive_b {
+    chord [B1, B2]:eighth(88); chord [B1, B2]:eighth(86);
+    chord [B1, B2]:sixteenth(86); chord [B1, B2]:sixteenth(86); rest:sixteenth; chord [B1, B2]:sixteenth(86);
+    rest:sixteenth; chord [B1, B2]:sixteenth(86); rest:sixteenth; chord [B1, B2]:sixteenth(86);
+    chord [B1, B2]:sixteenth(86); chord [B1, B2]:sixteenth(86); chord [B1, B2]:eighth(88);
+}
+
+pattern bass_drive_bb {
+    chord [Bb1, Bb2]:eighth(88); chord [Bb1, Bb2]:eighth(86);
+    chord [Bb1, Bb2]:sixteenth(86); chord [Bb1, Bb2]:sixteenth(86); rest:sixteenth; chord [Bb1, Bb2]:sixteenth(86);
+    rest:sixteenth; chord [Bb1, Bb2]:sixteenth(86); rest:sixteenth; chord [Bb1, Bb2]:sixteenth(86);
+    chord [Bb1, Bb2]:sixteenth(86); chord [Bb1, Bb2]:sixteenth(86); chord [Bb1, Bb2]:eighth(88);
+}
+
+pattern bass_drive_4 {
+    play bass_drive_d;
+    play bass_drive_c;
+    play bass_drive_b;
+    play bass_drive_bb;
+}
+
+// Section C relentless bass (1 bar = 16 sixteenths each)
+pattern bass_c_bb {
+    chord [Bb1, Bb2]:eighth(88); chord [Bb1, Bb2]:eighth(86);
+    repeat 3 { chord [Bb1, Bb2]:sixteenth(86); chord [Bb1, Bb2]:sixteenth(86); chord [Bb1, Bb2]:eighth(88); }
+}
+
+pattern bass_c_c {
+    chord [C2, C3]:eighth(88); chord [C2, C3]:eighth(86);
+    repeat 3 { chord [C2, C3]:sixteenth(86); chord [C2, C3]:sixteenth(86); chord [C2, C3]:eighth(88); }
+}
+
+pattern bass_c_d {
+    chord [D2, D3]:eighth(88); chord [D2, D3]:eighth(86);
+    repeat 3 { chord [D2, D3]:sixteenth(86); chord [D2, D3]:sixteenth(86); chord [D2, D3]:eighth(88); }
+}
+
+pattern bass_c_a {
+    chord [A1, A2]:eighth(88); chord [A1, A2]:eighth(86);
+    repeat 3 { chord [A1, A2]:sixteenth(86); chord [A1, A2]:sixteenth(86); chord [A1, A2]:eighth(88); }
+}
+
+pattern bass_c_8 {
+    repeat 2 {
+        play bass_c_bb;
+        play bass_c_c;
+        play bass_c_d;
+        play bass_c_a;
+    }
+}
+
+// ============================================================================
+// SECTION B1 & B2 PATTERNS (Bars 9-16)
+// ============================================================================
+
+// Bars 9-12 (4 bars = 64 sixteenths): Syncopated solo melody
+pattern sec_b1_lead_4 {
+    // Bar 9
+    F4:eighth(90); F4:sixteenth(88); F4:sixteenth(88);
+    rest:sixteenth; F4:sixteenth(88); rest:sixteenth; F4:eighth(90);
+    D4:sixteenth(86); rest:sixteenth; D4:quarter(90); rest:sixteenth;
+    // Bar 10
+    F4:eighth(90); F4:sixteenth(88); F4:sixteenth(88);
+    rest:sixteenth; G4:sixteenth(90); rest:sixteenth; Ab4:sixteenth(92);
+    G4:sixteenth(90); F4:sixteenth(88); D4:sixteenth(88); F4:sixteenth(90);
+    G4:sixteenth(92); A4:eighth(94); rest:sixteenth;
+    // Bar 11
+    F4:eighth(90); F4:sixteenth(88); F4:sixteenth(88);
+    rest:sixteenth; G4:sixteenth(90); rest:sixteenth; G#4:sixteenth(92);
+    rest:sixteenth; A4:sixteenth(92); rest:sixteenth; C5:sixteenth(94);
+    rest:sixteenth; A4:eighth.(94);
+    // Bar 12
+    D5:eighth(96); D5:eighth(96);
+    D5:sixteenth(94); A4:sixteenth(92); D5:sixteenth(94); C5:sixteenth(94);
+    C5:quarter(96); rest:eighth; chord [C4, C5]:eighth(96);
+}
+
+// Bars 13-16 (4 bars = 64 sixteenths): Block chords & 16th-note cascade
+pattern sec_b2_lead_4 {
+    // Bar 13
+    chord [A4, D5, F5]:eighth(94); chord [A4, D5, F5]:sixteenth(92); chord [A4, D5, F5]:sixteenth(92);
+    rest:sixteenth; chord [A4, D5, F5]:sixteenth(92); rest:sixteenth; chord [A4, D5, F5]:eighth(94);
+    chord [F4, A4, D5]:sixteenth(90); rest:sixteenth; chord [F4, A4, D5]:quarter(94); rest:sixteenth;
+    // Bar 14
+    chord [A4, D5, F5]:eighth(94); chord [A4, D5, F5]:sixteenth(92); chord [A4, D5, F5]:sixteenth(92);
+    rest:sixteenth; chord [A4, D5, F5]:eighth(94); chord [A4, D5, F5]:sixteenth(92);
+    chord [Bb4, D5, G5]:eighth(96); chord [C5, E5, A5]:eighth(98);
+    chord [A4, D5, F5]:eighth(96); chord [F4, A4, D5]:eighth(94);
+    // Bar 15: Descending 16th-note cascade
+    chord [F5, A5]:sixteenth(96); F5:sixteenth(92); D5:sixteenth(90); E5:sixteenth(92);
+    F5:sixteenth(92); D5:sixteenth(90); B4:sixteenth(88); D5:sixteenth(90);
+    chord [E5, G5]:sixteenth(94); D5:sixteenth(90); C5:sixteenth(88); D5:sixteenth(90);
+    C5:sixteenth(88); A4:sixteenth(86); B4:sixteenth(88); G4:sixteenth(86);
+    // Bar 16: Climbing cadence into Section C
+    chord [D4, A4]:eighth(90); chord [F4, C5]:sixteenth(92); chord [G4, D5]:sixteenth(94);
+    rest:sixteenth; chord [A4, E5]:sixteenth(94); rest:sixteenth; chord [C5, G5]:sixteenth(96);
+    chord [D5, A5]:half(98);
+}
+
+// ============================================================================
+// SECTION C PATTERNS (Bars 17-24 = 8 bars, repeated twice)
+// ============================================================================
+
+pattern sec_c_lead_8 {
+    // Bar 17
+    rest:half;
+    chord [D5, F5]:sixteenth(90); chord [C5, E5]:sixteenth(90); chord [D5, F5]:sixteenth(92); chord [E5, G5]:sixteenth(92);
+    chord [F5, Ab5]:sixteenth(94); chord [E5, G5]:sixteenth(92); chord [D5, F5]:sixteenth(92); chord [C5, E5]:sixteenth(90);
+    // Bar 18
+    chord [F5, Ab5]:sixteenth(94); chord [E5, G5]:sixteenth(92); chord [D5, F5]:sixteenth(92); chord [C5, E5]:sixteenth(90);
+    chord [C#5, E5, G5]:half(96);
+    chord [D5, F5, A5]:sixteenth(94); chord [E5, G5, Bb5]:sixteenth(96); chord [F5, A5, C6]:eighth(98);
+    // Bar 19
+    chord [E5, G5]:eighth(96); chord [D5, F5]:sixteenth(94); chord [C5, Eb5]:sixteenth(94);
+    chord [Bb4, D5]:sixteenth(92); chord [A4, C5]:sixteenth(92); chord [G4, Bb4]:sixteenth(90); chord [A4, C5]:sixteenth(92);
+    chord [Bb4, D5]:eighth(94); chord [C5, E5]:eighth(96);
+    chord [C#5, F5]:eighth(96); chord [D5, G5]:eighth(98);
+    // Bar 20
+    chord [Eb5, Bb5]:eighth(98); chord [D5, Ab5]:eighth(96);
+    chord [C5, G5]:sixteenth(94); chord [B4, F5]:sixteenth(94); chord [C5, G5]:sixteenth(94); chord [C#5, E5]:sixteenth(94);
+    chord [C#5, E5, A5]:half(98);
+    // Bar 21 (r.h. legato)
+    chord [F4, Bb4, D5]:eighth(90); chord [G4, C5, E5]:eighth(92); chord [A4, D5, F5]:eighth(94); chord [Bb4, E5, G5]:eighth(96);
+    chord [A4, D5, F5]:quarter(94); chord [G4, C5, E5]:quarter(92);
+    // Bar 22
+    chord [F#4, A4, D5]:quarter(94); chord [G4, B4, D5]:quarter(94);
+    chord [A4, C5, E5]:quarter(96); chord [G4, Bb4, D5]:quarter(94);
+    // Bar 23
+    chord [A4, D5, F5]:half(96);
+    Bb5:sixteenth(96); A5:sixteenth(94); G5:sixteenth(94); Gb5:sixteenth(92);
+    F5:sixteenth(92); E5:sixteenth(90); Eb5:sixteenth(90); D5:sixteenth(90);
+    // Bar 24
+    chord [C#4, E4, A4]:half(96);
+    chord [C4, F4, A4]:half(96);
+}
+
+// ============================================================================
+// SECTION E PATTERNS (Bars 33-42 = 10 bars: crescendo poco a poco -> f -> ff)
+// ============================================================================
+
+pattern sec_e_lead_10 {
+    // Bars 33-36: Quiet -> growing riff
+    D4:sixteenth(68); D4:sixteenth(68); play riff_tail_mid;
+    C4:sixteenth(72); C4:sixteenth(72); play riff_tail_mid;
+    B3:sixteenth(76); B3:sixteenth(76); play riff_tail_mid;
+    B3:sixteenth(80); B3:sixteenth(80); play riff_tail_mid;
+    // Bars 37-38: Building
+    D4:sixteenth(86); D4:sixteenth(86); play riff_tail_mid;
+    C4:sixteenth(90); C4:sixteenth(90); play riff_tail_mid;
+    // Bars 39-41: Forte harmonized riff
+    chord [D4, D5]:sixteenth(94); chord [D4, D5]:sixteenth(94); play riff_tail_chords;
+    chord [C4, C5]:sixteenth(96); chord [C4, C5]:sixteenth(96); play riff_tail_chords;
+    chord [B3, B4]:sixteenth(98); chord [B3, B4]:sixteenth(98); play riff_tail_chords;
+    // Bar 42: Fortissimo massive Bb unison hit
+    chord [Bb3, Bb4]:sixteenth(100); chord [Bb3, Bb4]:sixteenth(100); play riff_tail_chords;
+}
+
+pattern sec_e_bass_10 {
+    // Bars 33-34: Bb1 -> C2 | D2 -> C2
+    Bb1:eighth(68); D3:eighth(62); D3:sixteenth(62); D3:sixteenth(62); rest:sixteenth; D3:sixteenth(62);
+    rest:sixteenth; D3:sixteenth(62); rest:sixteenth; D3:sixteenth(62); C2:eighth(72); D3:eighth(64);
+    D2:eighth(74); D3:eighth(64); D3:sixteenth(64); D3:sixteenth(64); rest:sixteenth; D3:sixteenth(64);
+    C2:eighth(74); D3:eighth(64); D3:sixteenth(64); D3:sixteenth(64); D3:eighth(66);
+    // Bars 35-36: Sustained Bb1 pedal
+    Bb1:eighth(76); D3:eighth(66); D3:sixteenth(66); D3:sixteenth(66); rest:sixteenth; D3:sixteenth(66);
+    rest:sixteenth; D3:sixteenth(66); rest:sixteenth; D3:sixteenth(66); D3:sixteenth(66); D3:sixteenth(66); D3:eighth(68);
+    Bb1:eighth(80); D3:eighth(70); D3:sixteenth(70); D3:sixteenth(70); rest:sixteenth; D3:sixteenth(70);
+    rest:sixteenth; D3:sixteenth(70); rest:sixteenth; D3:sixteenth(70); D3:sixteenth(70); D3:sixteenth(70); D3:eighth(72);
+    // Bars 37-38: Louder Bb1 -> C2 | D2 -> C2
+    Bb1:eighth(84); D3:eighth(76); D3:sixteenth(76); D3:sixteenth(76); rest:sixteenth; D3:sixteenth(76);
+    rest:sixteenth; D3:sixteenth(76); rest:sixteenth; D3:sixteenth(76); C2:eighth(86); D3:eighth(78);
+    D2:eighth(88); D3:eighth(80); D3:sixteenth(80); D3:sixteenth(80); rest:sixteenth; D3:sixteenth(80);
+    C2:eighth(88); D3:eighth(80); D3:sixteenth(80); D3:sixteenth(80); D3:eighth(82);
+    // Bars 39-41: Forte heavy bass pedals
+    chord [Bb1, Bb2]:whole(92);
+    chord [C2, C3]:half(94); chord [D2, D3]:half(96);
+    chord [E2, E3]:whole(96);
+    // Bar 42: Fortissimo unison Bb riff in bass
+    Bb2:sixteenth(100); Bb2:sixteenth(100);
+    D3:eighth(100); A2:eighth(98); rest:sixteenth; Ab2:sixteenth(98);
+    rest:sixteenth; G2:sixteenth(98); rest:sixteenth; F2:eighth(98);
+    D2:sixteenth(98); F2:sixteenth(98); G2:sixteenth(100);
+}
+
+// ============================================================================
+// SECTION F2 & F3 PATTERNS (Bars 47-54: SSBU Rock Solo & Climax)
+// ============================================================================
+
+// Bars 47-50 (4 bars = 64 sixteenths): Rapid 16th-note solo runs
+pattern sec_f2_solo_4 {
+    // Bar 47
+    A5:sixteenth(96); G5:sixteenth(92); F5:sixteenth(92); A5:sixteenth(96);
+    G5:sixteenth(92); F5:sixteenth(92); A5:sixteenth(96); G5:sixteenth(92);
+    F5:sixteenth(92); G5:sixteenth(94); F5:sixteenth(92); E5:sixteenth(90);
+    G5:sixteenth(94); F5:sixteenth(92); E5:sixteenth(90); D5:sixteenth(90);
+    // Bar 48
+    A5:sixteenth(96); G5:sixteenth(92); F5:sixteenth(92); A5:sixteenth(96);
+    G5:sixteenth(92); F5:sixteenth(92); A5:sixteenth(96); G5:sixteenth(92);
+    F5:sixteenth(92); G5:sixteenth(94); F5:sixteenth(92); E5:sixteenth(90);
+    G5:sixteenth(94); F5:sixteenth(92); E5:sixteenth(90); D5:sixteenth(90);
+    // Bar 49
+    A5:sixteenth(96); G5:sixteenth(92); F5:sixteenth(92); D5:sixteenth(90);
+    F5:sixteenth(92); A5:sixteenth(96); F5:sixteenth(92); Ab5:sixteenth(96);
+    A5:sixteenth(96); F5:sixteenth(92); A5:sixteenth(96); G5:sixteenth(94);
+    E5:sixteenth(90); G5:sixteenth(94); F5:sixteenth(92); E5:sixteenth(90);
+    // Bar 50
+    F5:sixteenth(94); D5:sixteenth(90); G5:sixteenth(94); F5:sixteenth(92);
+    A5:sixteenth(96); G5:sixteenth(94); Bb5:sixteenth(98); C6:sixteenth(98);
+    rest:sixteenth; Bb5:sixteenth(98); C6:eighth(100);
+    D6:sixteenth(100); C6:sixteenth(98); Bb5:sixteenth(96); A5:sixteenth(96);
+}
+
+// Bars 51-54 (4 bars = 64 sixteenths): Soaring double-stop climax & resolution
+pattern sec_f3_climax_4 {
+    // Bar 51
+    chord [A4, F5]:sixteenth(96); chord [D5, A5]:sixteenth(98); chord [C5, G5]:sixteenth(96); chord [D5, A5]:sixteenth(98);
+    chord [A4, F5]:sixteenth(96); chord [C5, G5]:sixteenth(96); chord [D5, A5]:sixteenth(98); chord [A4, F5]:sixteenth(96);
+    chord [D5, A5]:sixteenth(98); chord [E5, Bb5]:sixteenth(98); chord [F5, C6]:sixteenth(100); chord [G5, D6]:sixteenth(100);
+    chord [F5, C6]:sixteenth(98); chord [E5, Bb5]:sixteenth(98); chord [D5, A5]:sixteenth(96); chord [C5, G5]:sixteenth(96);
+    // Bar 52
+    chord [A4, F5]:sixteenth(96); chord [D5, A5]:sixteenth(98); chord [C5, G5]:sixteenth(96); chord [D5, A5]:sixteenth(98);
+    chord [A4, F5]:sixteenth(96); chord [C5, G5]:sixteenth(96); chord [D5, A5]:sixteenth(98); chord [A4, F5]:sixteenth(96);
+    chord [D5, A5]:sixteenth(98); chord [E5, Bb5]:sixteenth(98); chord [F5, C6]:sixteenth(100); chord [G5, D6]:sixteenth(100);
+    chord [F5, C6]:sixteenth(98); chord [E5, Bb5]:sixteenth(98); chord [D5, A5]:sixteenth(96); chord [C5, G5]:sixteenth(96);
+    // Bar 53 (iconic mordent cadence)
+    rest:eighth; chord [F4, D5]:eighth(92); chord [G4, E5]:eighth(94); chord [A4, F5]:eighth(96);
+    chord [D5, A5]:quarter(100); chord [C5, G5]:quarter(96);
+    // Bar 54 (resolving phrase)
+    chord [Bb4, F5]:eighth(94); chord [C5, G5]:eighth(94); chord [D5, A5]:quarter(96);
+    chord [A4, F5]:eighth(92); chord [G4, E5]:eighth(92); chord [F4, D5]:eighth(90); chord [G4, E5]:eighth(92);
+}
+
+// ============================================================================
+// ORCHESTRAL STRINGS HARMONY PATTERNS
+// ============================================================================
+
+pattern strings_dm_cycle_4 {
+    chord [D4, F4, A4]:whole(64);
+    chord [C4, E4, G4]:whole(64);
+    chord [B3, D4, G4]:whole(64);
+    chord [Bb3, D4, F4]:whole(66);
+}
+
+pattern strings_sec_c_8 {
+    repeat 2 {
+        chord [Bb3, D4, F4]:whole(68);
+        chord [C4, E4, G4]:whole(68);
+        chord [D4, F4, A4]:whole(70);
+        chord [A3, C#4, E4]:whole(70);
+    }
+}
+
+// ============================================================================
+// ROCK DRUMS PATTERNS (1 bar = 16 sixteenths)
+// ============================================================================
+
+pattern drum_rock_bar {
+    C2:eighth(46); C5:eighth(22); C4:eighth(44); C5:eighth(22);
+    C2:eighth(46); C2:eighth(36); C4:eighth(46); C5:eighth(24);
+}
+
+pattern drum_intense_bar {
+    C2:eighth(54); C5:eighth(28); C4:eighth(50); C5:eighth(28);
+    C2:eighth(54); C2:eighth(42); C4:eighth(52); C4:eighth(38);
+}
+
+pattern drum_fill_bar {
+    C2:eighth(48); C4:eighth(46); C2:eighth(48); C4:eighth(48);
+    C3:sixteenth(50); C3:sixteenth(48); C3:sixteenth(52); C3:sixteenth(50);
+    C4:eighth(56); C4:eighth(58);
+}
+
+pattern drum_d2_pulse {
+    C2:quarter(34); C5:quarter(22); C2:quarter(36); C5:quarter(24);
+}
+
+// ============================================================================
+// 4 SYNCHRONIZED TRACKS (Total: 73 bars = 292 beats)
+// ============================================================================
+
+track "Lead Square & Guitar" wave: square env: pluck {
+    // Intro (4 bars): Tacit while solo bass plays
+    repeat 4 { rest:whole; }
+
+    // Section A x2 (8 bars)
+    repeat 2 { play sec_a_lead_4; }
+
+    // Section B1 & B2 (8 bars)
+    play sec_b1_lead_4;
+    play sec_b2_lead_4;
+
+    // Section C x2 (16 bars)
+    repeat 2 { play sec_c_lead_8; }
+
+    // Section D1 Quiet Breakdown (4 bars, sparse high bells)
+    rest:half; rest:quarter; A5:quarter(68);
+    rest:half; G5:half(66);
+    rest:whole;
+    rest:half; G5:half(66);
+
+    // Section D2 Rhythmic Breakdown (4 bars)
+    rest:half; rest:quarter; A5:quarter(74);
+    rest:half; G5:half(72);
+    rest:whole;
+    rest:half; chord [E5, G5]:half(78);
+
+    // Section E Crescendo Build (10 bars)
+    play sec_e_lead_10;
+
+    // Section F1, F2, F3 Climax (12 bars)
+    play sec_f1_lead_4;
+    play sec_f2_solo_4;
+    play sec_f3_climax_4;
+
+    // Outro (6 bars solo bass + 1 bar final power chord)
+    chord [D4, A4]:eighth(84); rest:eighth; rest:half.;
+    repeat 5 { rest:whole; }
+    chord [D4, F4, A4, D5]:half(100); rest:half;
+}
+
+track "Strings & Harmony" wave: strings env: organ {
+    // Intro (4 bars)
+    repeat 4 { rest:whole; }
+
+    // Section A x2 (8 bars)
+    repeat 2 { play strings_dm_cycle_4; }
+
+    // Section B1 & B2 (8 bars)
+    repeat 2 { play strings_dm_cycle_4; }
+
+    // Section C x2 (16 bars)
+    repeat 2 { play strings_sec_c_8; }
+
+    // Section D1 Quiet Breakdown (4 bars, mp pads)
+    chord [F4, A4, D5]:whole(58);
+    chord [E4, G4, C5]:whole(58);
+    chord [F4, A4, D5]:whole(60);
+    chord [F4, B4, D5]:whole(60);
+
+    // Section D2 Rhythmic Breakdown (4 bars)
+    chord [F4, A4, D5]:whole(66);
+    chord [E4, G4, C5]:whole(66);
+    chord [F4, A4, D5]:whole(70);
+    chord [F4, A4, D5]:half(72); chord [E4, G4, C5]:half(76);
+
+    // Section E Crescendo Build (10 bars)
+    chord [Bb3, D4, F4]:half.(58); chord [C4, E4, G4]:quarter(62);
+    chord [D4, F4, A4]:half(64); chord [C4, E4, G4]:half(64);
+    chord [Bb3, D4, F4]:whole(68);
+    chord [Bb3, D4, F4]:whole(72);
+    chord [Bb3, D4, F4]:half.(76); chord [C4, E4, G4]:quarter(78);
+    chord [D4, F4, A4]:half(80); chord [C4, E4, G4]:half(80);
+    chord [Bb3, D4, F4]:whole(84);
+    chord [C4, E4, G4]:half(86); chord [D4, F4, A4]:half(88);
+    chord [E4, G4, B4]:whole(90);
+    chord [Bb3, D4, F4, Bb4]:whole(96);
+
+    // Section F1, F2, F3 Climax (12 bars)
+    repeat 3 { play strings_dm_cycle_4; }
+
+    // Outro (6 bars tacit + 1 bar final chord)
+    repeat 6 { rest:whole; }
+    chord [D4, F4, A4, D5]:half(96); rest:half;
+}
+
+track "Driving Bass" wave: saw env: pluck {
+    // Intro (4 bars): Iconic solo riff
+    play solo_riff_4;
+
+    // Section A x2 (8 bars)
+    repeat 2 { play bass_drive_4; }
+
+    // Section B1 & B2 (8 bars)
+    repeat 2 { play bass_drive_4; }
+
+    // Section C x2 (16 bars)
+    repeat 2 { play bass_c_8; }
+
+    // Section D1 Quiet Breakdown (4 bars)
+    Bb2:whole(62);
+    C3:whole(62);
+    B2:whole(64);
+    B2:whole(64);
+
+    // Section D2 Rhythmic Breakdown (4 bars)
+    Bb2:eighth(76); Bb2:eighth(74); Bb2:sixteenth(74); Bb2:sixteenth(74); rest:sixteenth; Bb2:sixteenth(74);
+    rest:sixteenth; Bb2:sixteenth(74); Bb2:sixteenth(74); Bb2:sixteenth(74); Bb2:sixteenth(74); Bb2:sixteenth(74); Bb2:eighth(76);
+    C3:eighth(78); C3:eighth(76); C3:sixteenth(76); C3:sixteenth(76); rest:sixteenth; C3:sixteenth(76);
+    rest:sixteenth; C3:sixteenth(76); C3:sixteenth(76); C3:sixteenth(76); C3:sixteenth(76); C3:sixteenth(76); C3:eighth(78);
+    D3:eighth(80); D3:eighth(78); D3:sixteenth(78); D3:sixteenth(78); rest:sixteenth; D3:sixteenth(78);
+    rest:sixteenth; D3:sixteenth(78); D3:sixteenth(78); D3:sixteenth(78); D3:sixteenth(78); D3:sixteenth(78); D3:eighth(80);
+    D3:eighth(82); D3:eighth(80); D3:sixteenth(80); D3:sixteenth(80); rest:sixteenth; D3:sixteenth(80);
+    rest:sixteenth; D3:sixteenth(80); D3:sixteenth(80); D3:sixteenth(80); D3:sixteenth(80); D3:sixteenth(80); D3:eighth(84);
+
+    // Section E Crescendo Build (10 bars)
+    play sec_e_bass_10;
+
+    // Section F1, F2, F3 Climax (12 bars)
+    repeat 3 { play bass_drive_4; }
+
+    // Outro (6 bars solo riff + 1 bar final D power chord)
+    play solo_riff_4;
+    D3:sixteenth(82); D3:sixteenth(82); play riff_tail_low;
+    C3:sixteenth(82); C3:sixteenth(82); play riff_tail_low;
+    chord [D1, A1, D2]:half(100); rest:half;
+}
+
+track "Rock Drums" wave: noise env: pluck {
+    // Intro (4 bars: 3 tacit + bar 4 pickup fill)
+    repeat 3 { rest:whole; }
+    rest:half; C3:sixteenth(44); C3:sixteenth(44); C3:sixteenth(46); C3:sixteenth(48); C4:eighth(52); C4:eighth(56);
+
+    // Section A x2 (8 bars)
+    repeat 7 { play drum_rock_bar; }
+    play drum_fill_bar;
+
+    // Section B1 & B2 (8 bars)
+    repeat 7 { play drum_rock_bar; }
+    play drum_fill_bar;
+
+    // Section C x2 (16 bars)
+    repeat 2 {
+        repeat 7 { play drum_intense_bar; }
+        play drum_fill_bar;
+    }
+
+    // Section D1 Quiet Breakdown (4 bars tacit)
+    repeat 4 { rest:whole; }
+
+    // Section D2 Rhythmic Breakdown (4 bars)
+    repeat 4 { play drum_d2_pulse; }
+
+    // Section E Crescendo Build (10 bars)
+    repeat 6 { play drum_rock_bar; }
+    repeat 3 { play drum_intense_bar; }
+    C2:eighth(68); C2:eighth(68); C4:quarter(72); rest:half;
+
+    // Section F1, F2, F3 Climax (12 bars)
+    repeat 11 { play drum_intense_bar; }
+    play drum_fill_bar;
+
+    // Outro (6 bars tacit + final crash)
+    repeat 6 { rest:whole; }
+    C2:quarter(76); rest:half.;
+}

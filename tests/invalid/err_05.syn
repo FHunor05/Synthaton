@@ -1,0 +1,5 @@
+// Error 05: Syntax Error - Unknown waveform identifier
+tempo 120;
+track "Unknown Wave" wave: flute {
+    C4:quarter(80);
+}

@@ -1,0 +1,7 @@
+// Error 11: Semantic Error - In-track tempo outside valid range (20-300 BPM)
+tempo 120;
+track "Too Fast" wave: saw {
+    C4:quarter(80);
+    tempo 450;
+    D4:quarter(80);
+}

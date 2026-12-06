@@ -1,0 +1,652 @@
+// Final Fantasy VII - One-Winged Angel (Composed by Nobuo Uematsu, Arr. Latios212 & Libera)
+// Complete 7-page, 122-bar sheet music transcription (+ final resolution bar)
+// Features 4/4, 7/8, and 6/8 meters, E minor <-> D minor modulations, and 4 synchronized tracks
+tempo 120;
+output "output/One_winged_angel_FF7.wav";
+
+// ============================================================================
+// SECTION 1-3 PATTERNS (Bars 1-20, E minor, 4/4)
+// ============================================================================
+
+// Bars 1-2 & 5-6 (8 beats): Iconic dissonant Psycho-like stabs
+pattern intro_stabs_rh {
+    repeat 8 { chord [E4, A4, Bb4]:quarter(94); }
+}
+
+pattern intro_stabs_lh {
+    repeat 4 { chord [E1, E2]:quarter(88); E3:quarter(82); }
+}
+
+// Bars 3-4 (8 beats): High 8va screeching violin motif
+pattern intro_shriek_rh {
+    Bb5:eighth(92); E5:eighth(82); A5:eighth(92); E5:eighth(82);
+    Bb5:eighth(92); E5:eighth(82); A5:eighth(92); E5:eighth(82);
+    Bb5:eighth(92); E5:eighth(82); A5:eighth(92); E5:eighth(82);
+    Bb5:eighth(92); E5:eighth(82); A5:eighth(92); E5:eighth(82);
+}
+
+pattern intro_shriek_lh {
+    G#4:eighth(80); A4:eighth(80); Bb4:eighth(82); A4:eighth(80);
+    G4:eighth(78); A4:eighth(80); G#4:eighth(82); A4:eighth(80);
+    G#4:eighth(80); A4:eighth(80); Bb4:eighth(82); A4:eighth(80);
+    G4:eighth(78); A4:eighth(80); G#4:eighth(82); A4:eighth(80);
+}
+
+// Bars 7-8 (8 beats): Swirling rapid chromatic descent
+pattern swirl_em_rh {
+    B5:sixteenth(86); C6:sixteenth(88); B5:sixteenth(86); A#5:sixteenth(84);
+    B5:sixteenth(86); A5:sixteenth(84); Bb5:sixteenth(86); A5:sixteenth(84);
+    G5:sixteenth(82); A5:sixteenth(84); B5:sixteenth(86); C6:sixteenth(88);
+    B5:sixteenth(86); A#5:sixteenth(84); B5:sixteenth(86); A5:sixteenth(84);
+
+    B5:sixteenth(86); C6:sixteenth(88); B5:sixteenth(86); A#5:sixteenth(84);
+    B5:sixteenth(86); A5:sixteenth(84); Bb5:sixteenth(86); A5:sixteenth(84);
+    G5:sixteenth(82); A5:sixteenth(84); G5:sixteenth(82); F#5:sixteenth(80);
+    G5:sixteenth(82); F#5:sixteenth(80); E5:sixteenth(78); D#5:sixteenth(78);
+}
+
+// Bars 9-14 (24 beats): Rising chords, sfz Bb hit, and high dissonant leaps
+pattern bars_9_14_rh {
+    // Bar 9
+    chord [E4, A4, Bb4]:quarter(90); chord [E4, A4, Bb4]:quarter(92);
+    chord [E4, A4, B4]:quarter(94); chord [E4, A4, C5]:eighth(96); E4:sixteenth(84); F#4:sixteenth(84);
+    // Bar 10
+    chord [Bb3, Bb4]:quarter(98); A4:eighth(90); rest:eighth; G4:quarter.(88); G4:eighth(85);
+    // Bar 11
+    F#4:eighth(86); G4:eighth(86); A4:quarter(90); E4:half(88);
+    // Bar 12
+    E4:eighth(84); rest:eighth; chord [E5, E6]:eighth(94); chord [Bb4, Bb5]:eighth(92);
+    chord [G#4, G#5]:eighth(92); chord [E5, E6]:eighth(94); chord [D5, D6]:eighth(92); chord [B4, B5]:eighth(90);
+    // Bar 13
+    F#4:sixteenth(86); G4:sixteenth(86); Bb4:eighth(92); A4:sixteenth(86); G#4:sixteenth(86); A4:eighth(90);
+    chord [Bb3, Bb4]:quarter(96); rest:quarter;
+    // Bar 14
+    rest:eighth; chord [E5, E6]:eighth(94); chord [Bb4, Bb5]:eighth(92); chord [G#4, G#5]:eighth(92);
+    chord [E5, E6]:eighth(94); chord [D5, D6]:eighth(92); chord [B4, B5]:eighth(90); rest:eighth;
+}
+
+// Bars 15-20 (24 beats): Marching triplet-feel motif + chromatic climb
+pattern bars_15_20_rh {
+    // Bar 15
+    E4:quarter(86); G4:sixteenth(86); G4:sixteenth(86); G4:eighth(88);
+    A4:quarter(90); B4:sixteenth(90); B4:sixteenth(90); B4:eighth(92);
+    // Bar 16
+    C5:quarter(92); B4:sixteenth(90); B4:sixteenth(90); B4:eighth(92);
+    A#4:quarter(92); B4:sixteenth(90); B4:sixteenth(90); B4:eighth(92);
+    // Bar 17
+    C#5:quarter(94); B4:sixteenth(92); B4:sixteenth(92); B4:eighth(94);
+    D5:quarter(95); B4:sixteenth(92); B4:sixteenth(92); B4:eighth(94);
+    // Bar 18
+    E5:quarter(96); C5:sixteenth(92); C5:sixteenth(92); C5:eighth(94);
+    A#4:quarter(94); B4:sixteenth(92); B4:sixteenth(92); B4:eighth(94);
+    // Bar 19
+    E4:sixteenth(84); F#4:sixteenth(84); G#4:sixteenth(86); B4:sixteenth(88);
+    A4:quarter.(90); rest:eighth; F#4:sixteenth(86); G#4:sixteenth(86); A4:eighth(88);
+    // Bar 20
+    G4:quarter.(88); F#4:eighth(86); G4:eighth(86); F#4:eighth(86);
+    E4:sixteenth(84); D#4:sixteenth(84); C#4:sixteenth(84); B3:sixteenth(82);
+}
+
+// ============================================================================
+// SECTION 4-6 PATTERNS (Bars 21-35: 7/8 Meter, C#6 Hold, Key Change to D minor)
+// ============================================================================
+
+// Bars 21-23 (7/8 meter = 3.5 beats per bar, 10.5 beats total)
+pattern meter78_rh {
+    F4:eighth(88); C4:eighth(84); D4:eighth(86); Bb4:eighth(90); C5:eighth(92); G4:eighth(88); Db5:eighth(94);
+    C5:eighth(92); F4:eighth(86); G4:eighth(88); Eb5:eighth(94); D5:eighth(92); A4:eighth(88); G5:eighth(96);
+    F5:eighth(96); C#5:eighth(92); D5:eighth(94); Bb5:eighth(98); A5:eighth(96); E5:eighth(94); F5:eighth(96);
+}
+
+pattern meter78_lh {
+    chord [D2, D3]:half(86); chord [D2, D3]:quarter(86); chord [Bb1, Bb2]:eighth(86);
+    chord [C2, C3]:quarter(88); chord [G2, G3]:quarter(88); chord [F#2, F#3]:quarter(88); chord [F2, F3]:eighth(88);
+    chord [E2, E3]:quarter(90); chord [C2, C3]:quarter(90); chord [D2, D3]:quarter(90); chord [C#2, C#3]:eighth(92);
+}
+
+// Bars 26-27 (8 beats): D minor rapid swirling runs
+pattern swirl_dm_rh {
+    repeat 2 {
+        A4:sixteenth(84); B4:sixteenth(84); C5:sixteenth(86); C#5:sixteenth(86);
+        D5:sixteenth(88); Eb5:sixteenth(88); D5:sixteenth(86); C5:sixteenth(84);
+        A4:sixteenth(84); B4:sixteenth(84); C5:sixteenth(86); C#5:sixteenth(86);
+        D5:sixteenth(88); Eb5:sixteenth(88); D5:sixteenth(86); C5:sixteenth(84);
+    }
+}
+
+pattern dm_pound_lh {
+    chord [D2, D3]:quarter(88); D4:quarter(82); chord [D2, D3]:quarter(88); D4:quarter(82);
+}
+
+// Bars 28-35 (32 beats): Rising orchestral chords over pounding D bass
+pattern rising_chords_rh {
+    chord [D4, F4, A4]:half(88); chord [D5, F5, A5]:half(92);
+    chord [D4, F4, Ab4]:half(88); chord [D5, F5, Ab5]:half(92);
+    chord [C#4, E4, A4]:half(90); chord [C#5, E5, A5]:half(94);
+    chord [Eb4, G4, Bb4]:half(92); chord [Eb5, G5, Bb5]:half(96);
+    chord [D4, F4, A4]:half(90); chord [D5, F5, A5]:half(94);
+    chord [Db4, F4, Ab4]:half(90); chord [Db5, F5, Ab5]:half(94);
+    chord [C4, E4, A4]:half(92); chord [C5, E5, A5]:half(96);
+    chord [Eb4, Gb4, Bb4]:half(95); chord [Eb5, Gb5, Bb5]:half(98);
+}
+
+// ============================================================================
+// SECTION 7-9 PATTERNS (Bars 36-67: Estuans Interius, SEPHIROTH!, Veni Venias)
+// ============================================================================
+
+// 2 bars (8 beats): "Estuans interius, ira vehementi"
+pattern estuans_2bars_rh {
+    chord [D4, F4, A4]:quarter(92); chord [D4, F4, A4]:quarter(90);
+    chord [D4, F4, A4]:eighth(92); chord [C#4, E4, A4]:eighth(90); chord [D4, F4, A4]:quarter(92);
+    chord [D4, F4, A4]:eighth(92); chord [D4, F4, A4]:eighth(90); chord [D4, F4, Bb4]:quarter(94);
+    chord [E4, G4, C5]:eighth(92); chord [D4, F4, A4]:eighth(90); chord [D4, F4, Bb4]:quarter(94);
+}
+
+// Bar 45 & 61 high flourish variation (2 bars = 8 beats)
+pattern estuans_flourish_rh {
+    chord [D4, F4, A4]:quarter(94); chord [D4, F4, A4]:quarter(92);
+    chord [D4, F4, A4]:eighth(94); chord [C#4, E4, A4]:eighth(92); chord [D4, F4, A4]:quarter(94);
+    chord [D4, F4, A4]:quarter(92); C5:sixteenth(94); D5:sixteenth(94); Eb5:eighth(96);
+    F5:quarter(98); D5:eighth(94); C5:eighth(92);
+}
+
+pattern estuans_2bars_lh {
+    D2:eighth(86); A2:eighth(82); A2:eighth(82); A2:eighth(82);
+    A2:eighth(82); A2:eighth(82); A2:eighth(82); A2:eighth(82);
+    A2:eighth(84); A2:eighth(82); Bb2:eighth(86); F2:eighth(82);
+    G2:eighth(84); Bb2:eighth(86); A2:eighth(84); F2:eighth(82);
+}
+
+// 2 bars (8 beats): Iconic "SE-PHI-ROTH!" + pulsing piano strings
+pattern sephiroth_2bars_rh {
+    chord [D5, D6]:eighth(100); chord [D5, D6]:eighth(100); chord [C5, C6]:quarter(100);
+    rest:eighth; chord [D4, F4, A4]:eighth(65); chord [D4, F4, A4]:eighth(65); chord [D4, F4, A4]:eighth(65);
+    chord [D4, F4, A4]:eighth(65); chord [D4, F4, A4]:eighth(65); chord [D4, F4, A4]:eighth(65); chord [D4, F4, A4]:eighth(65);
+    chord [D4, F4, A4]:quarter(68); chord [D4, F4, A4]:eighth(65); chord [E4, G4, A4]:eighth(68);
+}
+
+pattern sephiroth_2bars_lh {
+    chord [A2, A3]:eighth(98); chord [Ab2, Ab3]:eighth(98); chord [G2, G3]:quarter(98);
+    D3:eighth(72); D3:eighth(72); D3:eighth(72); D3:eighth(72);
+    D3:eighth(72); D3:eighth(72); D3:eighth(72); D3:eighth(72);
+    D3:eighth(72); D3:eighth(72); D3:eighth(72); D3:eighth(72);
+}
+
+// Bars 48-51 (16 beats): "SE-PHI-ROTH!" with towering brass/choir answers
+pattern sephiroth_answers_rh {
+    chord [D5, D6]:eighth(100); chord [D5, D6]:eighth(100); chord [C5, C6]:quarter(100);
+    rest:quarter; C6:sixteenth(96); C6:sixteenth(96); B5:eighth(96);
+    chord [A5, C6]:whole(98);
+    chord [D5, D6]:eighth(100); chord [D5, D6]:eighth(100); chord [C5, C6]:quarter(100);
+    rest:quarter; D6:sixteenth(98); D6:sixteenth(98); C6:eighth(98);
+    chord [B5, E6]:whole(100);
+}
+
+// Bars 52-55 & 56-59 (16 beats): "Veni, veni, venias, ne me mori facias"
+pattern veni_4bars_rh {
+    rest:quarter; chord [D4, F4]:quarter(88); chord [D4, E4]:eighth(86); chord [D4, F4]:eighth(88); chord [C4, G4]:quarter(90);
+    Eb4:quarter(88); F4:half.(92);
+    F4:quarter(88); chord [D4, Bb4]:quarter(94); chord [D4, Bb4]:eighth(92); chord [D4, A4]:eighth(90); chord [D4, G4]:quarter(90);
+    chord [D4, A4]:quarter(92); chord [D4, Bb4]:half.(96);
+}
+
+pattern veni_bar_lh {
+    repeat 4 { D2:eighth(86); D3:eighth(82); }
+}
+
+// ============================================================================
+// SECTION 10-11 PATTERNS (Bars 68-91: Gloriosa Interlude & Bridge, E minor)
+// ============================================================================
+
+// 6 bars (24 beats): "Gloriosa, generosa!" contrapuntal melody
+pattern gloriosa_6bars_rh {
+    // Bar 68
+    rest:quarter; E4:eighth(86); D4:eighth(84); G4:eighth(88); E4:eighth(86); B4:eighth(90); G4:eighth(88);
+    // Bar 69
+    F#4:eighth(88); E4:eighth(86); D#4:quarter(86); B3:eighth(84); E4:eighth(86); G4:eighth(88); F#4:eighth(86);
+    // Bar 70
+    A4:quarter(90); B4:eighth(92); A4:eighth(90); G#4:eighth(88); A4:quarter.(92);
+    // Bar 71
+    A4:eighth(90); F#4:eighth(88); A4:eighth(90); G4:eighth(88); B4:eighth.(94); A4:sixteenth(90); B4:eighth(92); A4:eighth(90);
+    // Bar 72
+    B4:quarter(92); B4:eighth(90); A4:eighth(88); G#4:eighth.(90); A4:sixteenth(90); B4:quarter(92);
+    // Bar 73
+    B4:quarter(92); B4:eighth(90); A4:eighth(88); G#4:eighth.(90); A4:sixteenth(90); G#4:quarter(90);
+}
+
+pattern gloriosa_6bars_lh {
+    repeat 2 { chord [E1, E2]:quarter(86); E3:quarter(80); chord [E1, E2]:quarter(86); E3:quarter(80); }
+    repeat 4 { chord [A1, A2]:quarter(86); E3:quarter(80); chord [A1, A2]:quarter(86); E3:quarter(80); }
+}
+
+// Bars 80-83 & 84-87 (16 beats): Dramatic rocking bridge
+pattern bridge_4bars_rh {
+    chord [E4, G4]:sixteenth(84); F#4:sixteenth(82); G4:eighth(84); E4:eighth(82); F#4:eighth(82);
+    chord [E4, G4]:sixteenth(84); F#4:sixteenth(82); G4:eighth(84); E4:eighth(82); F#4:eighth(82);
+    chord [E4, G4]:sixteenth(84); F#4:sixteenth(82); G4:eighth(84); E4:eighth(82); F#4:eighth(82);
+    chord [E4, G4]:sixteenth(84); F#4:sixteenth(82); G4:eighth(84); E4:eighth(82); F#4:eighth(82);
+    chord [D#4, F#4]:sixteenth(86); E4:sixteenth(84); F#4:eighth(86); D#4:eighth(84); E4:eighth(84);
+    chord [D#4, F#4]:sixteenth(86); E4:sixteenth(84); F#4:eighth(86); D#4:eighth(84); E4:eighth(84);
+    chord [D#4, F#4]:sixteenth(86); E4:sixteenth(84); F#4:eighth(86); D#4:eighth(84); E4:eighth(84);
+    chord [D#4, F#4]:sixteenth(86); E4:sixteenth(84); F#4:eighth(86); D#4:eighth(84); E4:eighth(84);
+}
+
+pattern bridge_4bars_lh {
+    chord [E2, B2]:half(84); chord [G2, D3]:half(84);
+    chord [A2, E3]:half(86); chord [B2, F#3]:half(86);
+    chord [C3, G3]:half(88); chord [D3, A3]:half(88);
+    chord [A2, E3]:half(86); chord [B2, F#3]:half(88);
+}
+
+// Bars 88-91 (16 beats): Dotted dramatic transition back to D minor
+pattern transition_88_91_rh {
+    B4:eighth.(90); A4:sixteenth(88); G4:eighth.(90); F#4:sixteenth(88); E4:eighth.(90); D4:sixteenth(88); E4:quarter(90);
+    chord [E4, G4]:quarter(90); F#4:eighth.(90); G4:sixteenth(90); A4:quarter(92); G4:eighth(90); F#4:eighth(88);
+    chord [E4, G4, B4]:quarter(92); chord [F#4, A4]:half(92); D4:eighth.(88); C4:sixteenth(88);
+    chord [D#4, F#4]:quarter(94); repeat 6 { chord [D#4, F#4]:eighth.(94); chord [D#4, F#4]:sixteenth(90); }
+}
+
+// Wait: Bar 91 above would exceed 4 beats! Let's replace Bar 91 with exact 4.0 beats:
+// quarter (1) + 3 * (eighth. + sixteenth) = 1 + 3*1 = 4.0 beats!
+pattern transition_88_91_rh_fixed {
+    B4:eighth.(90); A4:sixteenth(88); G4:eighth.(90); F#4:sixteenth(88); E4:eighth.(90); D4:sixteenth(88); E4:quarter(90);
+    chord [E4, G4]:quarter(90); F#4:eighth.(90); G4:sixteenth(90); A4:quarter(92); G4:eighth(90); F#4:eighth(88);
+    chord [E4, G4, B4]:quarter(92); chord [F#4, A4]:half(92); D4:eighth.(88); C4:sixteenth(88);
+    chord [D#4, F#4]:quarter(94); repeat 3 { chord [D#4, F#4]:eighth.(94); chord [D#4, F#4]:sixteenth(90); }
+}
+
+pattern transition_88_91_lh {
+    E2:quarter.(86); E2:eighth(84); E2:eighth.(86); E2:sixteenth(84); E2:quarter(86);
+    chord [E1, E2]:whole(88);
+    chord [E1, E2]:half(88); chord [A1, A2]:half(88);
+    chord [B1, B2]:whole(92);
+}
+
+// ============================================================================
+// SECTION 12-15 PATTERNS (Bars 92-123: 6/8 Section, Marcato Ostinato & Finale)
+// ============================================================================
+
+// Bars 92-93 & 97-98 (8 beats): Mysterious quiet melody over staccato chords
+pattern quiet_melody_2bars_rh {
+    A5:sixteenth(70); G5:sixteenth(70); F5:eighth(72); E5:eighth(70); G5:eighth(72); F5:eighth(70); D5:eighth(70); F5:quarter(72);
+    F5:sixteenth(70); E5:sixteenth(70); F5:sixteenth(72); G5:sixteenth(72); F5:sixteenth(70); E5:sixteenth(70); D5:eighth(70);
+    C5:eighth(68); D5:eighth(70); C5:eighth(68); A4:eighth(68);
+}
+
+pattern quiet_pulse_2bars_lh {
+    repeat 8 { chord [D3, F3, A3]:eighth(58); }
+    repeat 8 { chord [C#3, E3, A3]:eighth(58); }
+}
+
+// Bars 94-96 (6/8 meter = 3.0 beats per bar, 9.0 beats total)
+pattern meter68_rh {
+    // Bar 94 (3.0 beats)
+    D5:eighth(82); E5:eighth(82); F5:quarter(86); F5:quarter(84);
+    // Bar 95 (3.0 beats)
+    rest:eighth; chord [D4, E4, F4]:eighth(84); chord [D4, E4, F4]:eighth(84);
+    rest:eighth; chord [D4, E4, F4]:eighth(84); chord [D4, E4, F4]:eighth(84);
+    // Bar 96 (3.0 beats)
+    rest:eighth; chord [D4, Eb4, F4]:eighth(86); chord [D4, Eb4, F4]:eighth(86);
+    rest:eighth; chord [E4, F4, G4]:eighth(88); chord [E4, F4, G4]:eighth(88);
+}
+
+pattern meter68_lh {
+    // Bar 94 (3.0 beats)
+    D3:eighth(78); chord [A3, D4, F4]:eighth(82); chord [A3, D4, F4]:eighth(82);
+    C3:eighth(78); chord [Ab3, C4, Eb4]:eighth(82); chord [Ab3, C4, Eb4]:eighth(82);
+    // Bar 95 (3.0 beats)
+    Bb2:quarter(82); rest:eighth; A2:quarter(82); rest:eighth;
+    // Bar 96 (3.0 beats)
+    G2:quarter(84); rest:eighth; A2:quarter(84); rest:eighth;
+}
+
+// Bars 99-102 (16 beats): Heavy ff orchestral chords
+pattern power_chords_2bars_rh {
+    chord [D4, F4, A4]:quarter(96); chord [D4, F4, A4]:quarter(96);
+    chord [D4, F4, Bb4]:eighth.(98); chord [D4, F4, A4]:eighth.(98); chord [D4, E4, G4]:eighth(96);
+    chord [Bb3, D4, F4, A4]:whole(98);
+}
+
+pattern power_chords_2bars_lh {
+    chord [D2, D3]:quarter(94); chord [D2, D3]:quarter(94);
+    chord [D2, D3]:eighth.(96); chord [D2, D3]:eighth.(96); chord [D2, D3]:eighth(94);
+    chord [Bb1, Bb2]:whole(96);
+}
+
+// Bars 103-118: Creeping marcato D minor bass ostinato (1 bar = 4 beats)
+pattern marcato_bar_lh {
+    D2:eighth(86); Eb2:eighth(86); D2:eighth(86); C#2:eighth(86);
+    D2:eighth(86); Eb2:eighth(86); F2:eighth(88); D2:eighth(86);
+}
+
+pattern marcato_bar_mid {
+    chord [D3, A3]:eighth(82); chord [Eb3, A3]:eighth(82); chord [D3, A3]:eighth(82); chord [C#3, A3]:eighth(82);
+    chord [D3, A3]:eighth(82); chord [Eb3, A3]:eighth(82); chord [F3, A3]:eighth(84); chord [D3, A3]:eighth(82);
+}
+
+// Bars 107-110 (1 bar = 4 beats): High 8va screeching accents
+pattern screech_bar_rh {
+    repeat 4 { Bb5:sixteenth(88); A5:sixteenth(86); rest:eighth; }
+}
+
+// Bars 111-114 (16 beats): Soaring legato melody over marcato ostinato
+pattern soaring_single_4bars {
+    repeat 2 {
+        D5:quarter(90); C#5:quarter(90); A4:quarter(88); D5:quarter(90);
+        F5:quarter(94); E5:quarter(92); D5:quarter(90); C#5:quarter(90);
+    }
+}
+
+// Bars 115-118 (16 beats): Harmonized soaring crescendo
+pattern soaring_harm_4bars {
+    repeat 2 {
+        chord [A4, D5]:quarter(94); chord [A4, C#5]:quarter(94); chord [F4, A4]:quarter(92); chord [A4, D5]:quarter(94);
+        chord [A4, F5]:quarter(98); chord [A4, E5]:quarter(96); chord [A4, D5]:quarter(96); chord [A4, C#5]:quarter(96);
+    }
+}
+
+// Bars 119-122 (16 beats): Final Sephiroth hits & sfz D pedal
+pattern finale_sephiroth_2bars_lh {
+    chord [A2, A3]:eighth(98); chord [Ab2, Ab3]:eighth(98); chord [G2, G3]:quarter(98); rest:half;
+    chord [D1, D2]:whole(100);
+}
+
+// ============================================================================
+// PERCUSSION PATTERNS
+// ============================================================================
+
+pattern drum_quarter_bar {
+    C2:quarter(46); C4:quarter(32); C2:quarter(46); C4:quarter(34);
+}
+
+pattern drum_march_bar {
+    C2:quarter(44); C4:sixteenth(36); C4:sixteenth(34); C4:eighth(42);
+    C2:quarter(44); C4:sixteenth(36); C4:sixteenth(34); C4:eighth(42);
+}
+
+pattern drum_sephiroth_2bars {
+    C2:eighth(64); C2:eighth(64); C2:quarter(72); rest:half;
+    C4:eighth(30); rest:eighth; C4:eighth(30); rest:eighth; C4:eighth(32); rest:eighth; C4:eighth(36); rest:eighth;
+}
+
+pattern drum_ostinato_bar {
+    C2:eighth(44); rest:eighth; C4:eighth(34); rest:eighth;
+    C2:eighth(46); rest:eighth; C4:eighth(36); C2:eighth(34);
+}
+
+// ============================================================================
+// 4 SYNCHRONIZED TRACKS (Total: 123 bars = 487.5 beats exact across all tracks)
+// ============================================================================
+
+// Track 1: Lead Strings & Choir (Right Hand)
+track "Lead & Choir" wave: strings env: organ {
+    // Sec 1 (Bars 1-6: 24 beats)
+    play intro_stabs_rh;
+    play intro_shriek_rh;
+    play intro_stabs_rh;
+
+    // Sec 2 (Bars 7-14: 32 beats)
+    play swirl_em_rh;
+    play bars_9_14_rh;
+
+    // Sec 3 (Bars 15-20: 24 beats)
+    play bars_15_20_rh;
+
+    // Sec 4 (Bars 21-23, 7/8: 10.5 beats)
+    play meter78_rh;
+
+    // Sec 5 (Bars 24-27: 16 beats)
+    C#6:whole(94);
+    C#6:whole(96);
+    play swirl_dm_rh;
+
+    // Sec 6 (Bars 28-35: 32 beats)
+    play rising_chords_rh;
+
+    // Sec 7 (Bars 36-51: 64 beats)
+    repeat 2 { play estuans_2bars_rh; }
+    repeat 2 { play sephiroth_2bars_rh; }
+    play estuans_flourish_rh;
+    play estuans_2bars_rh;
+    play sephiroth_answers_rh;
+
+    // Sec 8 (Bars 52-59: 32 beats)
+    repeat 2 { play veni_4bars_rh; }
+
+    // Sec 9 (Bars 60-67: 32 beats)
+    play estuans_flourish_rh;
+    play estuans_2bars_rh;
+    play sephiroth_2bars_rh;
+    chord [D5, D6]:eighth(100); chord [D5, D6]:eighth(100); chord [C5, C6]:quarter(100); rest:quarter; C5:quarter(86);
+    chord [D5, F5]:half(92); chord [D5, F5, A5]:half(96);
+
+    // Sec 10 (Bars 68-79: 48 beats)
+    play gloriosa_6bars_rh;
+    play gloriosa_6bars_rh;
+
+    // Sec 11 (Bars 80-91: 48 beats)
+    repeat 2 { play bridge_4bars_rh; }
+    play transition_88_91_rh_fixed;
+
+    // Sec 12 (Bars 92-98, mixed 4/4 & 6/8: 25 beats)
+    play quiet_melody_2bars_rh;
+    play meter68_rh;
+    play quiet_melody_2bars_rh;
+
+    // Sec 13 (Bars 99-102: 16 beats)
+    repeat 2 { play power_chords_2bars_rh; }
+
+    // Sec 14 (Bars 103-118: 64 beats)
+    repeat 4 { rest:whole; }
+    repeat 4 { play screech_bar_rh; }
+    play soaring_single_4bars;
+    play soaring_harm_4bars;
+
+    // Sec 15 (Bars 119-123: 20 beats)
+    repeat 2 { play sephiroth_2bars_rh; }
+    chord [D4, F4, A4, D5]:whole(100);
+}
+
+// Track 2: Brass & Harmonic Reinforcement
+track "Brass & Harmony" wave: saw env: organ {
+    // Sec 1 (24 beats)
+    play intro_stabs_rh;
+    play intro_shriek_lh;
+    play intro_stabs_rh;
+
+    // Sec 2 (32 beats)
+    repeat 2 { chord [E3, B3]:whole(70); }
+    repeat 6 { rest:whole; }
+
+    // Sec 3 (24 beats)
+    transpose -12 { play bars_15_20_rh; }
+
+    // Sec 4 (7/8: 10.5 beats)
+    repeat 3 { rest:half; rest:quarter.; }
+
+    // Sec 5 (16 beats)
+    chord [E3, B3, E4]:whole(76);
+    chord [E3, B3, E4]:whole(82);
+    repeat 2 { chord [D3, A3]:whole(72); }
+
+    // Sec 6 (32 beats)
+    transpose -12 { play rising_chords_rh; }
+
+    // Sec 7 (64 beats)
+    repeat 2 { transpose -12 { play estuans_2bars_rh; } }
+    repeat 2 {
+        chord [D4, A4, D5]:eighth(92); chord [D4, A4, D5]:eighth(92); chord [C4, G4, C5]:quarter(92); rest:half;
+        rest:whole;
+    }
+    repeat 2 { transpose -12 { play estuans_2bars_rh; } }
+    repeat 2 {
+        chord [D4, A4, D5]:eighth(94); chord [D4, A4, D5]:eighth(94); chord [C4, G4, C5]:quarter(94); rest:half;
+        rest:whole;
+    }
+
+    // Sec 8 (32 beats)
+    repeat 8 { rest:whole; }
+
+    // Sec 9 (32 beats)
+    repeat 2 { transpose -12 { play estuans_2bars_rh; } }
+    chord [D4, A4, D5]:eighth(94); chord [D4, A4, D5]:eighth(94); chord [C4, G4, C5]:quarter(94); rest:half;
+    rest:whole;
+    chord [D4, A4, D5]:eighth(96); chord [D4, A4, D5]:eighth(96); chord [C4, G4, C5]:quarter(96); rest:half;
+    chord [D3, A3]:half(86); chord [E3, B3]:half(92);
+
+    // Sec 10 (48 beats)
+    repeat 2 {
+        chord [E3, B3]:whole(68); chord [E3, B3]:whole(68);
+        chord [A2, E3]:whole(70); chord [A2, E3]:whole(70);
+        chord [A2, E3]:whole(72); chord [B2, F#3]:whole(74);
+    }
+
+    // Sec 11 (48 beats)
+    repeat 2 { play bridge_4bars_lh; }
+    play transition_88_91_lh;
+
+    // Sec 12 (25 beats)
+    repeat 2 { rest:whole; }
+    repeat 3 { rest:half.; }
+    repeat 2 { rest:whole; }
+
+    // Sec 13 (16 beats)
+    repeat 2 { play power_chords_2bars_rh; }
+
+    // Sec 14 (64 beats)
+    repeat 16 { play marcato_bar_mid; }
+
+    // Sec 15 (20 beats)
+    repeat 2 {
+        chord [D4, A4, D5]:eighth(96); chord [D4, A4, D5]:eighth(96); chord [C4, G4, C5]:quarter(96); rest:half;
+        chord [D3, A3, D4]:whole(90);
+    }
+    chord [D3, A3, D4]:whole(98);
+}
+
+// Track 3: Piano Left Hand & Low Bass
+track "Piano & Bass" wave: triangle env: pluck {
+    // Sec 1 (24 beats)
+    play intro_stabs_lh;
+    play intro_shriek_lh;
+    play intro_stabs_lh;
+
+    // Sec 2 (32 beats)
+    repeat 4 { play intro_stabs_lh; }
+
+    // Sec 3 (24 beats)
+    repeat 3 { play intro_stabs_lh; }
+
+    // Sec 4 (7/8: 10.5 beats)
+    play meter78_lh;
+
+    // Sec 5 (16 beats)
+    play intro_stabs_lh;
+    repeat 2 { play dm_pound_lh; }
+
+    // Sec 6 (32 beats)
+    repeat 8 { play dm_pound_lh; }
+
+    // Sec 7 (64 beats)
+    repeat 2 { play estuans_2bars_lh; }
+    repeat 2 { play sephiroth_2bars_lh; }
+    repeat 2 { play estuans_2bars_lh; }
+    repeat 2 { play sephiroth_2bars_lh; }
+
+    // Sec 8 (32 beats)
+    repeat 8 { play veni_bar_lh; }
+
+    // Sec 9 (32 beats)
+    repeat 2 { play estuans_2bars_lh; }
+    play sephiroth_2bars_lh;
+    chord [A2, A3]:eighth(96); chord [Ab2, Ab3]:eighth(96); chord [G2, G3]:quarter(96);
+    D2:eighth(84); D2:eighth(84); D2:eighth(84); D2:eighth(84);
+    D2:eighth(86); D2:eighth(86); D#2:eighth(88); D#2:eighth(88);
+    E2:eighth(90); E2:eighth(90); F#2:eighth(92); G2:eighth(94);
+
+    // Sec 10 (48 beats)
+    play gloriosa_6bars_lh;
+    play gloriosa_6bars_lh;
+
+    // Sec 11 (48 beats)
+    repeat 2 { play bridge_4bars_lh; }
+    play transition_88_91_lh;
+
+    // Sec 12 (25 beats)
+    play quiet_pulse_2bars_lh;
+    play meter68_lh;
+    play quiet_pulse_2bars_lh;
+
+    // Sec 13 (16 beats)
+    repeat 2 { play power_chords_2bars_lh; }
+
+    // Sec 14 (64 beats)
+    repeat 16 { play marcato_bar_lh; }
+
+    // Sec 15 (20 beats)
+    repeat 2 { play finale_sephiroth_2bars_lh; }
+    chord [D1, A1, D2]:whole(100);
+}
+
+// Track 4: Timpani & Orchestral Percussion
+track "Timpani & Percussion" wave: noise env: pluck {
+    // Sec 1 (24 beats)
+    repeat 2 { play drum_quarter_bar; }
+    repeat 2 { rest:whole; }
+    repeat 2 { play drum_quarter_bar; }
+
+    // Sec 2 (32 beats)
+    repeat 8 { play drum_quarter_bar; }
+
+    // Sec 3 (24 beats)
+    repeat 4 { play drum_march_bar; }
+    repeat 2 { play drum_quarter_bar; }
+
+    // Sec 4 (7/8: 10.5 beats)
+    repeat 3 { C2:quarter(46); C4:quarter(36); C2:quarter(46); C4:eighth(40); }
+
+    // Sec 5 (16 beats)
+    repeat 4 { play drum_quarter_bar; }
+
+    // Sec 6 (32 beats)
+    repeat 8 { play drum_quarter_bar; }
+
+    // Sec 7 (64 beats)
+    repeat 4 { play drum_ostinato_bar; }
+    repeat 2 { play drum_sephiroth_2bars; }
+    repeat 4 { play drum_ostinato_bar; }
+    repeat 2 { play drum_sephiroth_2bars; }
+
+    // Sec 8 (32 beats)
+    repeat 8 { play drum_ostinato_bar; }
+
+    // Sec 9 (32 beats)
+    repeat 4 { play drum_ostinato_bar; }
+    repeat 2 { play drum_sephiroth_2bars; }
+
+    // Sec 10 (48 beats)
+    repeat 12 { play drum_quarter_bar; }
+
+    // Sec 11 (48 beats)
+    repeat 8 { play drum_ostinato_bar; }
+    repeat 4 { play drum_march_bar; }
+
+    // Sec 12 (25 beats)
+    repeat 2 { rest:whole; }
+    repeat 3 { C2:quarter(40); rest:eighth; C4:quarter(36); rest:eighth; }
+    repeat 2 { rest:whole; }
+
+    // Sec 13 (16 beats)
+    repeat 2 {
+        C2:quarter(60); C2:quarter(60); C2:eighth.(64); C2:eighth.(64); C2:eighth(60);
+        C2:quarter(70); rest:half.;
+    }
+
+    // Sec 14 (64 beats)
+    repeat 4 { rest:whole; }
+    repeat 12 { play drum_ostinato_bar; }
+
+    // Sec 15 (20 beats)
+    repeat 2 { play drum_sephiroth_2bars; }
+    C2:quarter(78); rest:half.;
+}

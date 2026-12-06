@@ -1,0 +1,30 @@
+// Test 07: Ludwig van Beethoven - Fur Elise (A minor)
+tempo 126;
+output "output/test_07_fur_elise.wav";
+
+pattern elise_opening {
+    E5:eighth(85); D#5:eighth(85); E5:eighth(85); D#5:eighth(85);
+    E5:eighth(85); B4:eighth(85); D5:eighth(85); C5:eighth(85);
+    A4:quarter.(95);
+}
+
+track "Piano Right" wave: triangle env: pluck {
+    repeat 2 {
+        play elise_opening;
+        rest:eighth;
+        C4:eighth(80); E4:eighth(80); A4:eighth(85);
+        B4:quarter.(90);
+        rest:eighth;
+        E4:eighth(80); G#4:eighth(80); B4:eighth(85);
+        C5:quarter.(95);
+    }
+}
+
+track "Piano Left" wave: sine env: pluck {
+    repeat 2 {
+        rest:whole;
+        A2:eighth(60); E3:eighth(60); A3:eighth(60); rest:quarter.;
+        E2:eighth(60); E3:eighth(60); G#3:eighth(60); rest:quarter.;
+        A2:eighth(60); E3:eighth(60); A3:eighth(60); rest:quarter.;
+    }
+}

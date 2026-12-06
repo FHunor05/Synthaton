@@ -1,0 +1,360 @@
+// Final Fantasy VII - Let the Battles Begin! (Composed by Nobuo Uematsu, Arr. Maelstrom)
+// Complete 3-page sheet music transcription (F minor <-> C minor, 178 BPM, 4 synchronized tracks)
+tempo 178;
+output "output/let_the_battle_begin_FF7.wav";
+
+// ============================================================================
+// SHARED INTRO & VAMP PATTERNS (F minor)
+// ============================================================================
+
+// Bar 1 / 3 / 45 (4 beats): Driving accented Fm stabs
+pattern intro_bar_1_rh {
+    repeat 8 { chord [C5, F5]:eighth(92); }
+}
+
+// Bar 2 / 20 (4 beats): Iconic bluesy tritone riff (Cb5 written enharmonically as B4)
+pattern intro_riff_rh {
+    C5:eighth(90); F4:eighth(86); Ab4:eighth(88); Bb4:eighth(90);
+    B4:eighth(94); Bb4:eighth(90); Ab4:eighth(88); Bb4:eighth(90);
+}
+
+// Bar 6 / 16 / 44 (4 beats): Pickup version of the riff
+pattern pickup_riff_rh {
+    rest:eighth; F4:eighth(86); Ab4:eighth(88); Bb4:eighth(90);
+    chord [F4, B4]:eighth(94); Bb4:eighth(90); Ab4:eighth(88); Bb4:eighth(90);
+}
+
+// Bar 4 (4 beats): Intro cadence chords
+pattern intro_bar_4_rh {
+    chord [C5, F5]:eighth(92); F4:eighth(86);
+    chord [Bb4, Db5, F5]:quarter(94); chord [Bb4, Db5, F5]:quarter(94); chord [Bb4, Db5, F5]:quarter(94);
+}
+
+// LH Vamp Bar 1 (4 beats): Syncopated Fm octave/fifth drive
+pattern vamp_bar_1_lh {
+    chord [F2, C3, F3]:eighth(88); F2:eighth(78); F2:eighth(78); chord [F2, C3, F3]:eighth(88);
+    F2:eighth(78); F2:eighth(78); chord [F2, C3, F3]:eighth(88); F2:eighth(78);
+}
+
+// LH Vamp Bar 2 (4 beats): Fm drive -> tritone B2-F3 hit
+pattern vamp_bar_2_lh {
+    F2:eighth(78); chord [F2, C3, F3]:eighth(88); F2:eighth(78); F2:eighth(78);
+    chord [F2, C3, F3]:eighth(88); F2:eighth(78); chord [B2, F3]:quarter(92);
+}
+
+// LH Vamp Bar 4 (4 beats): Fm pickup -> three Bbm hits
+pattern vamp_bar_4_lh {
+    F2:eighth(80); chord [F2, C3, F3]:eighth(88);
+    chord [Bb2, Db3, F3]:quarter(90); chord [Bb2, Db3, F3]:quarter(90); chord [Bb2, Db3, F3]:quarter(90);
+}
+
+// ============================================================================
+// SECTION A PATTERNS (Bars 5-18 = 14 bars = 56 beats, repeated twice)
+// ============================================================================
+
+pattern sec_a_rh {
+    // Bar 5-8: Main theme opening
+    chord [F4, Ab4, F5]:whole(92);
+    play pickup_riff_rh;
+    chord [F4, Ab4]:quarter(88); chord [F4, Ab4]:quarter(88); chord [E4, G4]:quarter(88); chord [C4, F4]:quarter(88);
+    rest:quarter; chord [Ab4, Bb4]:quarter(88); chord [G4, C5]:quarter(90); chord [G4, B4, Db5]:quarter(92);
+
+    // Bar 9-10: Rising molto cresc. (low register)
+    Bb3:quarter.(80); chord [G3, C4]:eighth(82); chord [G3, C4]:quarter(84); chord [Ab3, Db4]:quarter(86);
+    chord [Ab3, Db4]:eighth(86); chord [Bb3, Eb4]:quarter.(88); chord [C4, F4]:quarter(90); chord [Db4, G4]:quarter(92);
+
+    // Bar 11-12: Rising molto cresc. (mid register)
+    F4:quarter.(86); chord [E4, G4]:eighth(88); chord [E4, G4]:quarter(88); chord [F4, Ab4]:quarter(90);
+    chord [F4, Ab4]:eighth(90); chord [G4, Bb4]:quarter.(92); chord [Ab4, C5]:quarter(94); chord [Bb4, Db5]:quarter(96);
+
+    // Bar 13-15: Climax peak (ff -> mf)
+    chord [G4, Eb5]:quarter.(94); chord [Ab4, F5]:eighth(96); chord [Ab4, F5]:quarter(96); chord [Bb4, G5]:quarter(98);
+    chord [Bb4, G5]:eighth(98); chord [C5, Ab5]:quarter.(100); chord [Db5, Bb5]:half(100);
+    chord [Ab4, F5]:half(92); rest:half;
+
+    // Bar 16-18: Riff answer & turnaround
+    play pickup_riff_rh;
+    F4:eighth(88); F5:eighth(92); G5:eighth(94); Ab5:eighth(96); G5:eighth(94); F5:eighth(92); G5:eighth(94); F5:eighth(92);
+    chord [Gb4, Bb4, Db5]:quarter.(94); chord [Gb4, Bb4, Eb5]:eighth(94);
+    rest:eighth; chord [Gb4, Bb4, Db5]:eighth(92); chord [F4, Ab4, C5]:quarter(94);
+}
+
+pattern sec_a_lh {
+    // Bars 5-8
+    play vamp_bar_1_lh;
+    play vamp_bar_2_lh;
+    play vamp_bar_1_lh;
+    play vamp_bar_4_lh;
+
+    // Bars 9-10 (Db -> Eb bass)
+    chord [Db2, Ab2, Db3]:eighth(86); Db2:eighth(76); Db2:eighth(76); chord [Db2, Ab2, Db3]:eighth(86);
+    Db2:eighth(76); Db2:eighth(76); chord [Db2, Ab2, Db3]:eighth(86); Db2:eighth(76);
+    Db2:eighth(76); chord [Db2, Ab2, Db3]:eighth(86); Db2:eighth(76); Db2:eighth(76);
+    chord [Eb2, Bb2, Eb3]:quarter(88); chord [Eb2, Bb2, Eb3]:quarter(88);
+
+    // Bars 11-12 (Fm -> Bb/C bass)
+    play vamp_bar_1_lh;
+    F2:eighth(78); chord [F2, C3, F3]:eighth(88); F2:eighth(78); F2:eighth(78);
+    chord [Bb2, F3]:quarter(90); chord [C2, G2, C3]:quarter(90);
+
+    // Bars 13-14 (Db -> Eb bass)
+    chord [Db2, Ab2, Db3]:eighth(88); Db2:eighth(78); Db2:eighth(78); chord [Db2, Ab2, Db3]:eighth(88);
+    Db2:eighth(78); Db2:eighth(78); chord [Db2, Ab2, Db3]:eighth(88); Db2:eighth(78);
+    Db2:eighth(78); chord [Db2, Ab2, Db3]:eighth(88); Db2:eighth(78); Db2:eighth(78);
+    chord [Eb2, Bb2, Eb3]:eighth(90); Eb2:eighth(80); chord [Eb2, Bb2, Eb3]:eighth(90); Eb2:eighth(80);
+
+    // Bars 15-18
+    play vamp_bar_1_lh;
+    play vamp_bar_2_lh;
+    play vamp_bar_1_lh;
+    play vamp_bar_4_lh;
+}
+
+// ============================================================================
+// SECTION B PATTERNS (Bars 19-30 = 12 bars = 48 beats, F minor)
+// ============================================================================
+
+pattern sec_b_rh {
+    // Bars 19-22: Syncopated staccato build-up
+    F4:eighth(88); C5:eighth(90); F4:eighth(88); C5:eighth(90); Db5:eighth(92); C5:eighth(90); F4:eighth(88); C5:eighth(90);
+    play intro_riff_rh;
+    F4:eighth(88); F5:eighth(92); G5:eighth(94); Ab5:eighth(96); G5:eighth(94); F5:eighth(92); G5:eighth(94); C5:eighth(90);
+    F5:eighth(90); E5:eighth(90); F5:eighth(92); G5:eighth(94); Ab5:eighth(96); G5:eighth(96); Ab5:eighth(98); Bb5:eighth(100);
+
+    // Bars 23-26: Heroic driving melody (f)
+    C5:quarter(94); Bb4:eighth(90); C5:eighth(92); Db5:eighth(94); C5:eighth(92); Ab4:eighth(88); Bb4:eighth(90);
+    C5:quarter(92); chord [F4, F5]:quarter(94); chord [G4, G5]:quarter(96); chord [F4, F5]:quarter(94);
+    chord [Ab4, Ab5]:quarter(96); chord [G4, Bb4]:eighth(90); chord [Ab4, C5]:eighth(92);
+    chord [Ab4, C5]:eighth(92); chord [Bb4, Db5]:eighth(94); chord [C5, Eb5]:eighth(96); chord [Db5, F5]:eighth(96);
+    chord [Eb5, G5]:quarter(98); chord [Eb5, G5]:eighth(96); chord [F5, Ab5]:eighth(98);
+    chord [F5, Ab5]:eighth(98); chord [G5, Bb5]:eighth(98); chord [Ab5, C6]:eighth(100); chord [Bb5, Db6]:eighth(100);
+
+    // Bars 27-30: Virtuosic runs & octave surge into Section C
+    C6:eighth(98); Bb5:eighth(96); Ab5:eighth(94); Bb5:eighth(96); Ab5:eighth(94); Gb5:eighth(92); F5:eighth(90); Eb5:eighth(90);
+    F5:eighth(90); C5:eighth(88); Db5:eighth(90); Eb5:eighth(92); F5:eighth(94); G5:eighth(96); Ab5:eighth(98); G5:eighth(96);
+    chord [C5, F5, Ab5]:quarter.(96); chord [C5, Eb5, G5]:eighth(94); chord [C5, Eb5, G5]:quarter(94); chord [Ab4, C5, F5]:quarter(94);
+    chord [G4, C5, E5]:eighth(92); chord [C5, C6]:eighth(94); chord [D5, D6]:eighth(95); chord [Eb5, Eb6]:eighth(96);
+    chord [F5, F6]:eighth(98); chord [G5, G6]:eighth(98); chord [Ab5, Ab6]:eighth(100); chord [Bb5, Bb6]:eighth(100);
+}
+
+pattern sec_b_lh {
+    play vamp_bar_1_lh;
+    play vamp_bar_2_lh;
+    play vamp_bar_1_lh;
+    play vamp_bar_4_lh;
+
+    repeat 4 {
+        play vamp_bar_1_lh;
+        play vamp_bar_4_lh;
+    }
+}
+
+// ============================================================================
+// SECTION C PATTERNS (Bars 31-42 = 12 bars = 48 beats, C minor / 3 flats, ff 8va)
+// ============================================================================
+
+pattern sec_c_lead_rh {
+    // Bars 31-32 (Ab major)
+    rest:eighth; chord [C5, C6]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth;
+    chord [C5, C6]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth; chord [F5, F6]:eighth(98);
+    chord [G5, G6]:quarter(100); chord [F5, F6]:eighth(96); chord [Ab5, Ab6]:quarter(100);
+    chord [G5, G6]:eighth(98); chord [F5, F6]:eighth(96); chord [Eb5, Eb6]:eighth(94);
+
+    // Bars 33-34 (Eb major)
+    rest:eighth; chord [Bb4, Bb5]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth;
+    chord [Bb4, Bb5]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth; chord [F5, F6]:eighth(98);
+    chord [G5, G6]:quarter(100); chord [F5, F6]:eighth(96); chord [Ab5, Ab6]:quarter(100);
+    chord [G5, G6]:eighth(98); chord [F5, F6]:eighth(96); chord [Eb5, Eb6]:eighth(94);
+
+    // Bars 35-36 (F minor)
+    rest:eighth; chord [C5, C6]:eighth(96); chord [F5, F6]:eighth(98); rest:eighth;
+    chord [C5, C6]:eighth(96); chord [F5, F6]:eighth(98); rest:eighth; chord [G5, G6]:eighth(98);
+    chord [Ab5, Ab6]:quarter(100); chord [G5, G6]:eighth(96); chord [Bb5, Bb6]:quarter(100);
+    chord [Ab5, Ab6]:eighth(98); chord [G5, G6]:eighth(96); chord [F5, F6]:eighth(94);
+
+    // Bars 37-38 (C minor)
+    rest:eighth; chord [C5, C6]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth;
+    chord [C5, C6]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth; chord [G5, G6]:eighth(98);
+    chord [Ab5, Ab6]:quarter(100); chord [G5, G6]:eighth(96); chord [Bb5, Bb6]:quarter(100);
+    chord [Ab5, Ab6]:eighth(98); chord [G5, G6]:eighth(96); chord [F5, F6]:eighth(94);
+
+    // Bars 39-40 (Ab major)
+    rest:eighth; chord [C5, C6]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth;
+    chord [C5, C6]:eighth(96); chord [Eb5, Eb6]:eighth(98); rest:eighth; chord [F5, F6]:eighth(98);
+    chord [G5, G6]:quarter(100); chord [F5, F6]:eighth(96); chord [Ab5, Ab6]:quarter(100);
+    chord [G5, G6]:eighth(98); chord [F5, F6]:eighth(96); chord [Eb5, Eb6]:eighth(94);
+
+    // Bars 41-42 (Bb major -> turnaround to F minor)
+    rest:eighth; chord [Bb4, Bb5]:eighth(96); chord [F5, F6]:eighth(98); rest:eighth;
+    chord [D5, D6]:eighth(96); chord [F5, F6]:eighth(98); rest:eighth; chord [G5, G6]:eighth(98);
+    chord [Ab5, Ab6]:quarter(100); chord [G5, G6]:eighth(96); chord [Bb5, Bb6]:quarter(100);
+    chord [Ab5, Ab6]:eighth(98); chord [G5, G6]:eighth(96); chord [F5, F6]:eighth(96);
+}
+
+pattern sec_c_mid {
+    rest:whole;
+    chord [C4, Eb4, Ab4]:half(76); chord [Bb3, Eb4, G4]:half(76);
+    chord [G3, Bb3, Eb4]:whole(76);
+    chord [G3, Bb3, Eb4]:whole(74);
+    rest:whole;
+    chord [Ab3, C4, F4]:half(78); chord [G3, Bb3, Eb4]:half(78);
+    chord [G3, C4, Eb4]:whole(78);
+    chord [G3, C4, Eb4]:whole(76);
+    rest:whole;
+    chord [C4, Eb4, Ab4]:half(80); chord [Bb3, Eb4, G4]:half(80);
+    chord [F3, Bb3, D4]:whole(82);
+    rest:whole;
+}
+
+pattern sec_c_lh {
+    chord [Ab1, Ab2]:whole(90);
+    chord [Ab1, Ab2]:whole(88);
+    chord [Eb1, Eb2]:whole(90);
+    chord [Eb1, Eb2]:whole(88);
+    chord [F1, F2]:whole(90);
+    chord [F1, F2]:whole(88);
+    chord [C2, C3]:whole(90);
+    chord [C2, C3]:whole(88);
+    chord [Ab1, Ab2]:whole(92);
+    chord [Ab1, Ab2]:whole(90);
+    chord [Bb1, Bb2]:whole(92);
+    C3:eighth(90); C2:eighth(86); G2:eighth(88); A2:eighth(88); Bb2:eighth(90); C3:eighth(92); D3:eighth(92); C3:eighth(94);
+}
+
+// ============================================================================
+// SECTION D PATTERNS (Bars 43-46 = 4 bars = 16 beats, return to F minor)
+// ============================================================================
+
+pattern sec_d_rh {
+    chord [C4, F4, Ab4]:whole(86);
+    play pickup_riff_rh;
+    play intro_bar_1_rh;
+    chord [C5, F5]:eighth(94); F4:eighth(88);
+    chord [Ab4, C5, F5]:quarter(96); chord [Ab4, B4, F5]:quarter(96); chord [Ab4, C5, F5]:quarter(98);
+}
+
+pattern sec_d_lh {
+    play vamp_bar_1_lh;
+    play vamp_bar_2_lh;
+    play vamp_bar_1_lh;
+    play vamp_bar_4_lh;
+}
+
+// ============================================================================
+// BATTLE PERCUSSION PATTERNS
+// ============================================================================
+
+pattern drum_battle_bar {
+    C2:eighth(46); C5:eighth(22); C4:eighth(42); C5:eighth(22);
+    C2:eighth(46); C2:eighth(36); C4:eighth(44); C5:eighth(24);
+}
+
+pattern drum_hit_bar {
+    C2:eighth(46); C4:eighth(46); C2:quarter(56); C2:quarter(56); C4:quarter(60);
+}
+
+pattern drum_chorus_bar {
+    C2:eighth(52); C5:eighth(28); C4:eighth(48); C5:eighth(28);
+    C2:eighth(52); C5:eighth(28); C4:eighth(50); C4:eighth(42);
+}
+
+// ============================================================================
+// 4 SYNCHRONIZED TRACKS (61 bars total = 244 beats)
+// ============================================================================
+
+track "Lead Strings & Synth" wave: strings env: organ {
+    // Intro (4 bars)
+    play intro_bar_1_rh;
+    play intro_riff_rh;
+    play intro_bar_1_rh;
+    play intro_bar_4_rh;
+
+    // Section A repeated twice (28 bars)
+    repeat 2 { play sec_a_rh; }
+
+    // Section B (12 bars)
+    play sec_b_rh;
+
+    // Section C heroic chorus (12 bars)
+    play sec_c_lead_rh;
+
+    // Section D return (4 bars) + Finale resolution (1 bar)
+    play sec_d_rh;
+    chord [F4, Ab4, C5, F5]:whole(100);
+}
+
+track "Harmony & Pad Chords" wave: triangle env: pad {
+    // Intro (4 bars)
+    repeat 3 { chord [F3, Ab3, C4]:whole(55); }
+    rest:quarter; chord [Bb3, Db4, F4]:half.(62);
+
+    // Section A x2 (28 bars)
+    repeat 2 {
+        repeat 4 { chord [F3, Ab3, C4]:whole(54); }
+        chord [Db3, F3, Ab3]:whole(60); chord [Eb3, G3, Bb3]:whole(62);
+        chord [F3, Ab3, C4]:whole(64); chord [Bb3, Db4, F4]:half(66); chord [C4, E4, G4]:half(68);
+        chord [Db3, F3, Ab3]:whole(70); chord [Eb3, G3, Bb3]:whole(74);
+        repeat 4 { chord [F3, Ab3, C4]:whole(58); }
+    }
+
+    // Section B (12 bars)
+    repeat 12 { chord [F3, Ab3, C4]:whole(58); }
+
+    // Section C middle staff chords (12 bars)
+    play sec_c_mid;
+
+    // Section D (4 bars) + Finale (1 bar)
+    repeat 3 { chord [F3, Ab3, C4]:whole(60); }
+    rest:quarter; chord [Bb3, Db4, F4]:half.(68);
+    chord [F3, Ab3, C4, F4]:whole(86);
+}
+
+track "Driving Bass & LH" wave: saw env: pluck {
+    // Intro (4 bars)
+    play vamp_bar_1_lh;
+    play vamp_bar_2_lh;
+    play vamp_bar_1_lh;
+    play vamp_bar_4_lh;
+
+    // Section A x2 (28 bars)
+    repeat 2 { play sec_a_lh; }
+
+    // Section B (12 bars)
+    play sec_b_lh;
+
+    // Section C bass pedals (12 bars)
+    play sec_c_lh;
+
+    // Section D (4 bars) + Finale (1 bar)
+    play sec_d_lh;
+    chord [F1, C2, F2]:whole(96);
+}
+
+track "Battle Drums" wave: noise env: pluck {
+    // Intro (4 bars)
+    repeat 3 { play drum_battle_bar; }
+    play drum_hit_bar;
+
+    // Section A x2 (28 bars)
+    repeat 2 {
+        repeat 3 { play drum_battle_bar; }
+        play drum_hit_bar;
+        repeat 9 { play drum_battle_bar; }
+        play drum_hit_bar;
+    }
+
+    // Section B (12 bars)
+    repeat 3 { play drum_battle_bar; }
+    play drum_hit_bar;
+    repeat 7 { play drum_battle_bar; }
+    play drum_hit_bar;
+
+    // Section C (12 bars)
+    repeat 11 { play drum_chorus_bar; }
+    play drum_hit_bar;
+
+    // Section D (4 bars) + Finale (1 bar)
+    repeat 3 { play drum_battle_bar; }
+    play drum_hit_bar;
+    C2:quarter(76); rest:half.;
+}

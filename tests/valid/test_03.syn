@@ -1,0 +1,179 @@
+// Tetris Theme A (Korobeiniki, A minor) - Classic Chiptune 4-Track Arrangement
+// Features full A-A-B structure + classic "Level Up" tempo acceleration (144 -> 172 BPM)
+tempo 144;
+output "output/test_03_tetris.wav";
+
+// ============================================================================
+// MELODY PATTERNS (Lead Square)
+// ============================================================================
+
+// Section A (8 bars = 32 beats)
+pattern lead_a {
+    E5:quarter(92); B4:eighth(85); C5:eighth(85); D5:quarter(90); C5:eighth(85); B4:eighth(85);
+    A4:quarter(92); A4:eighth(85); C5:eighth(88); E5:quarter(95); D5:eighth(88); C5:eighth(88);
+    B4:quarter.(92); C5:eighth(85); D5:quarter(90); E5:quarter(95);
+    C5:quarter(92); A4:quarter(90); A4:quarter(88); rest:quarter;
+
+    rest:eighth; D5:quarter(92); F5:eighth(90); A5:quarter(98); G5:eighth(92); F5:eighth(90);
+    E5:quarter.(95); C5:eighth(88); E5:quarter(95); D5:eighth(90); C5:eighth(88);
+    B4:quarter(92); B4:eighth(86); C5:eighth(88); D5:quarter(92); E5:quarter(95);
+    C5:quarter(92); A4:quarter(90); A4:quarter(88); rest:quarter;
+}
+
+// Section B (8 bars = 32 beats)
+pattern lead_b {
+    E5:half(92); C5:half(88);
+    D5:half(90); B4:half(86);
+    C5:half(90); A4:half(86);
+    G#4:half(88); B4:quarter(90); rest:quarter;
+
+    E5:half(94); C5:half(90);
+    D5:half(92); B4:half(88);
+    C5:quarter(92); E5:quarter(94); A5:half(100);
+    G#5:half.(98); rest:quarter;
+}
+
+// ============================================================================
+// HARMONY PATTERNS (Counter-melody Square 2)
+// ============================================================================
+
+// Section A Harmony (8 bars = 32 beats)
+pattern harm_a {
+    B4:quarter(68); G#4:eighth(62); A4:eighth(62); B4:quarter(66); A4:eighth(62); G#4:eighth(62);
+    E4:quarter(68); E4:eighth(62); A4:eighth(65); C5:quarter(70); B4:eighth(65); A4:eighth(65);
+    G#4:quarter.(68); A4:eighth(62); B4:quarter(66); C5:quarter(70);
+    A4:quarter(68); E4:quarter(65); E4:quarter(65); rest:quarter;
+
+    rest:eighth; A4:quarter(68); D5:eighth(66); F5:quarter(72); E5:eighth(68); D5:eighth(66);
+    C5:quarter.(70); A4:eighth(65); C5:quarter(70); B4:eighth(66); A4:eighth(65);
+    G#4:quarter(68); G#4:eighth(64); A4:eighth(65); B4:quarter(68); C5:quarter(70);
+    A4:quarter(68); E4:quarter(65); E4:quarter(65); rest:quarter;
+}
+
+// Section B Harmony (8 bars = 32 beats)
+pattern harm_b {
+    C5:half(68); A4:half(64);
+    B4:half(66); G#4:half(62);
+    A4:half(66); E4:half(62);
+    E4:half(64); G#4:quarter(66); rest:quarter;
+
+    C5:half(70); A4:half(66);
+    B4:half(68); G#4:half(64);
+    A4:quarter(68); C5:quarter(70); E5:half(74);
+    E5:half.(72); rest:quarter;
+}
+
+// ============================================================================
+// BASS PATTERNS (Driving 8-bit Oom-Pah Bass)
+// ============================================================================
+
+pattern bass_e_bar {
+    repeat 4 { E2:eighth(70); E3:eighth(62); }
+}
+
+pattern bass_am_bar {
+    repeat 4 { A2:eighth(70); A3:eighth(62); }
+}
+
+pattern bass_am_arp {
+    repeat 4 { A2:eighth(68); E3:eighth(62); }
+}
+
+pattern bass_e7_arp {
+    repeat 4 { G#2:eighth(68); E3:eighth(62); }
+}
+
+// Section A Bass (8 bars = 32 beats)
+pattern bass_a {
+    play bass_e_bar;
+    play bass_am_bar;
+    G#2:eighth(70); E3:eighth(62); G#2:eighth(70); E3:eighth(62);
+    E2:eighth(70); E3:eighth(62); E2:eighth(70); E3:eighth(62);
+    A2:eighth(70); E3:eighth(62); A2:eighth(70); E3:eighth(62);
+    A2:eighth(72); B2:eighth(72); C3:eighth(74); C#3:eighth(74);
+
+    D2:eighth(72); D3:eighth(64); D2:eighth(72); D3:eighth(64);
+    D2:eighth(72); D3:eighth(64); F2:eighth(72); D3:eighth(64);
+    C2:eighth(70); C3:eighth(62); C2:eighth(70); C3:eighth(62);
+    A2:eighth(70); A3:eighth(62); G2:eighth(70); E3:eighth(62);
+    G#2:eighth(70); E3:eighth(62); G#2:eighth(70); E3:eighth(62);
+    E2:eighth(70); E3:eighth(62); G#2:eighth(70); B2:eighth(64);
+    A2:eighth(72); E3:eighth(64); A2:eighth(72); E3:eighth(64);
+    A2:quarter(72); rest:quarter;
+}
+
+// Section B Bass (8 bars = 32 beats)
+pattern bass_b {
+    play bass_am_arp;
+    play bass_e7_arp;
+    play bass_am_arp;
+    G#2:eighth(68); E3:eighth(62); G#2:eighth(68); E3:eighth(62);
+    G#2:eighth(70); B2:eighth(70); E3:eighth(72); G#2:eighth(68);
+
+    play bass_am_arp;
+    play bass_e7_arp;
+    A2:eighth(70); E3:eighth(64); A2:eighth(70); E3:eighth(64);
+    A2:eighth(72); C3:eighth(72); E3:eighth(74); A2:eighth(70);
+    E2:eighth(72); B2:eighth(70); E3:eighth(72); G#3:eighth(74);
+    E3:eighth(72); B2:eighth(70); G#2:eighth(68); E2:eighth(68);
+}
+
+// ============================================================================
+// PERCUSSION PATTERNS (8-bit Noise Beat)
+// ============================================================================
+
+pattern drum_a_bar {
+    C2:eighth(36); rest:eighth; C5:eighth(24); rest:eighth;
+    C2:eighth(36); rest:eighth; C5:eighth(26); rest:eighth;
+}
+
+pattern drum_b_bar {
+    C2:quarter(34); rest:quarter;
+    C5:eighth(22); rest:eighth; C2:eighth(28); rest:eighth;
+}
+
+// ============================================================================
+// 4 SYNCHRONIZED TRACKS (41 bars total: 24 @ 144 BPM + 17 @ 172 BPM)
+// ============================================================================
+
+track "Lead Square" wave: square env: organ {
+    // Round 1 (144 BPM): A - A - B
+    repeat 2 { play lead_a; }
+    play lead_b;
+
+    // Round 2 (Level Up! 172 BPM): A - B + Finale
+    tempo 172;
+    play lead_a;
+    play lead_b;
+    A4:eighth(92); rest:eighth; E5:eighth(95); rest:eighth; A5:half(100);
+}
+
+track "Harmony Square" wave: triangle env: organ {
+    repeat 2 { play harm_a; }
+    play harm_b;
+
+    tempo 172;
+    play harm_a;
+    play harm_b;
+    E4:eighth(70); rest:eighth; C5:eighth(72); rest:eighth; chord [C5, E5]:half(76);
+}
+
+track "Retro Bass" wave: saw env: pluck {
+    repeat 2 { play bass_a; }
+    play bass_b;
+
+    tempo 172;
+    play bass_a;
+    play bass_b;
+    A2:eighth(75); rest:eighth; E2:eighth(75); rest:eighth; chord [A1, E2, A2]:half(82);
+}
+
+track "Chiptune Drums" wave: noise env: pluck {
+    repeat 16 { play drum_a_bar; }
+    repeat 8 { play drum_b_bar; }
+
+    tempo 172;
+    repeat 8 { play drum_a_bar; }
+    repeat 8 { play drum_b_bar; }
+    C2:eighth(45); rest:eighth; C5:eighth(35); rest:eighth; C2:quarter(55); rest:quarter;
+}

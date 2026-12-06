@@ -1,0 +1,495 @@
+// Britney Spears - Toxic (C minor, 144 BPM, 4/4)
+// Full 6-page sheet music transcription across 4 synchronized tracks (114 bars)
+tempo 144;
+output "output/toxic.wav";
+
+// ============================================================================
+// SIGNATURE RIFF & HIGH VIOLIN HOOK PATTERNS
+// ============================================================================
+
+// 1 bar (4 beats): Signature surf-guitar riff (Cm)
+pattern riff_guitar_bar {
+    C4:eighth(88); C4:eighth(88);
+    Eb4:sixteenth(90); D4:sixteenth(88); C4:sixteenth(86); D4:sixteenth(88);
+    Eb4:quarter(92); rest:quarter;
+}
+
+// 1 bar (4 beats): Signature 8va high violin hook
+pattern violin_hook_bar {
+    Ab6:quarter(96); G6:quarter(94); G6:eighth(92); F6:eighth(90); Eb6:quarter(92);
+}
+
+// ============================================================================
+// BASS PATTERNS (1 bar = 4 beats each)
+// ============================================================================
+
+pattern bass_intro_bar1 {
+    C3:quarter(86); rest:half; Eb3:sixteenth(86); D3:sixteenth(84); C3:eighth(84);
+}
+
+pattern bass_cm_pickup_bar {
+    C2:quarter.(86); C2:eighth(82); C2:quarter(80);
+    Eb2:sixteenth(86); D2:sixteenth(84); C2:eighth(84);
+}
+
+pattern bass_cm_g_bar {
+    C2:quarter.(86); C2:eighth(82); G2:quarter(84); G2:quarter(84);
+}
+
+pattern bass_cm_groove {
+    C2:quarter.(86); C2:eighth(82); C2:quarter(80); G2:eighth(84); C3:eighth(84);
+}
+
+pattern bass_eb_bar {
+    Eb2:quarter.(86); Eb2:eighth(82); Eb2:half(80);
+}
+
+pattern bass_eb7_bar {
+    Eb2:quarter.(86); Eb2:eighth(82); Eb2:quarter(80); Bb2:eighth(84); G2:eighth(84);
+}
+
+pattern bass_d7_bar {
+    D2:quarter.(86); D2:eighth(82); D2:quarter(80); A2:eighth(84); F#2:eighth(84);
+}
+
+pattern bass_db7_bar {
+    Db2:quarter.(86); Db2:eighth(82); Db2:quarter(80); Ab2:eighth(84); F2:eighth(84);
+}
+
+pattern bass_ab_bar {
+    Ab1:quarter.(86); Ab1:eighth(82); Ab1:quarter(80); Eb2:eighth(84); C2:eighth(84);
+}
+
+pattern bass_g7_db7_bar {
+    G1:eighth(88); G1:eighth(86); G1:eighth(88); G1:eighth(86);
+    Db2:eighth(90); Db2:eighth(88); Db2:eighth(90); Db2:eighth(88);
+}
+
+pattern bass_g_bar {
+    G2:quarter.(86); G2:eighth(82); G2:quarter(84); G2:quarter(84);
+}
+
+// ============================================================================
+// VERSE PATTERNS (8 bars = 32 beats)
+// ============================================================================
+
+// Bars 1-6 (24 beats): Verse melody (Cm -> Eb -> G)
+pattern verse_vocal_6 {
+    rest:quarter; G4:eighth(86); G4:eighth(86); G4:eighth(86); F4:eighth(84); Eb4:quarter(86);
+    rest:quarter; rest:eighth; F4:eighth(84); G4:eighth(88); Eb4:eighth(84); Eb4:quarter(86);
+    Eb4:quarter(84); rest:eighth; C4:eighth(84); F4:eighth(88); Eb4:eighth(86); D4:quarter(86);
+    C4:quarter(84); F4:eighth(86); Eb4:eighth(86); F4:eighth(88); Eb4:eighth(86); Eb4:quarter(86);
+    Eb4:quarter(86); rest:eighth; C4:eighth(84); Eb4:eighth(86); D4:eighth(84); C4:quarter(86);
+    rest:eighth; G3:eighth(82); G3:eighth(82); B3:eighth(86); D4:quarter(88); C4:quarter(86);
+}
+
+// Bars 1-6 (24 beats): Verse accompaniment
+pattern verse_keys_6 {
+    chord [C4, Eb4, G4]:quarter(74); rest:eighth; G4:eighth(70); G4:eighth(70); F4:eighth(70); Eb4:quarter(72);
+    chord [C4, Eb4, G4]:quarter(74); rest:eighth; F4:eighth(70); G4:eighth(72); Eb4:eighth(70); G4:quarter(72);
+    chord [C4, Eb4, G4]:quarter(74); rest:eighth; C4:eighth(70); F4:eighth(72); Eb4:eighth(70); D4:quarter(72);
+    chord [C4, Eb4, G4]:quarter(74); F4:eighth(70); Eb4:eighth(70); F4:eighth(72); Eb4:eighth(70); Eb4:quarter(72);
+    chord [Eb4, G4, Bb4]:quarter(76); rest:eighth; Eb4:eighth(70); G4:eighth(72); F4:eighth(70); Eb4:quarter(72);
+    chord [B3, D4, G4]:quarter(76); rest:eighth; D4:eighth(70); G4:eighth(72); F4:eighth(70); D4:quarter(72);
+}
+
+// Bars 1-8 (32 beats): Verse bassline
+pattern verse_bass_8 {
+    C2:quarter(86); rest:half; Eb2:eighth(84); D2:eighth(82);
+    play bass_cm_groove;
+    play bass_cm_groove;
+    C2:quarter.(86); C2:eighth(82); Eb2:eighth(84); D2:eighth(84); C2:eighth(84); Bb1:eighth(84);
+    play bass_eb_bar;
+    play bass_g_bar;
+    play bass_cm_pickup_bar;
+    play bass_cm_g_bar;
+}
+
+// ============================================================================
+// PRE-CHORUS PATTERNS (10 bars = 40 beats, including 2-bar riff & 2-bar N.C. buildup)
+// ============================================================================
+
+pattern prechorus_vocal_10 {
+    // Bars 1-6
+    G4:quarter(88); A4:quarter(90); rest:half;
+    G4:quarter(88); C5:quarter(92); A4:quarter(90); G4:quarter(88);
+    rest:eighth; G4:eighth(86); G4:eighth(86); A4:eighth(88); G4:eighth(88); A4:eighth(90); A4:eighth(90); G4:eighth(88);
+    G4:quarter(88); C5:quarter(92); G4:quarter(88); F4:quarter(86);
+    rest:whole;
+    rest:quarter; G4:eighth(88); G4:eighth(88); A4:eighth(90); G4:eighth(88); F4:quarter(88);
+    // Bars 7-8: Riff + Violin Hook
+    rest:whole;
+    play violin_hook_bar;
+    // Bars 9-10: N.C. buildup + Chorus pickup
+    rest:whole;
+    rest:half; rest:quarter; C5:eighth(92); D5:eighth(94);
+}
+
+pattern prechorus_keys_10 {
+    chord [C4, Eb4, G4]:quarter(76); chord [C4, Eb4, A4]:quarter(78); rest:half;
+    chord [C4, Eb4, G4]:quarter(76); C5:quarter(78); A4:quarter(78); G4:quarter(76);
+    rest:eighth; G4:eighth(74); G4:eighth(74); A4:eighth(76); G4:eighth(76); A4:eighth(76); A4:eighth(76); G4:eighth(74);
+    chord [C4, Eb4, G4]:quarter(76); C5:quarter(78); G4:quarter(76); F4:quarter(74);
+    chord [Eb4, G4, Bb4]:half.(80); chord [Eb4, G4, Bb4]:eighth(78); chord [Eb4, G4, Bb4]:eighth(80);
+    chord [B3, D4, G4]:quarter(80); G4:eighth(76); G4:eighth(76); A4:eighth(78); G4:eighth(76); F4:quarter(78);
+    play riff_guitar_bar;
+    rest:whole;
+    repeat 8 { G4:eighth(80); }
+    repeat 6 { G4:eighth(84); } C5:eighth(88); D5:eighth(90);
+}
+
+pattern prechorus_bass_10 {
+    play bass_cm_pickup_bar;
+    play bass_cm_groove;
+    play bass_cm_groove;
+    C2:quarter.(86); C2:eighth(82); Eb2:eighth(84); D2:eighth(84); C2:eighth(84); Bb1:eighth(84);
+    play bass_eb_bar;
+    play bass_g_bar;
+    play bass_cm_pickup_bar;
+    play bass_cm_g_bar;
+    rest:whole;
+    rest:whole;
+}
+
+// ============================================================================
+// CHORUS PATTERNS (16 bars = 64 beats: Cm -> Eb7 -> D7 -> Db7 -> Cm -> Eb7 -> Ab -> G7(#9)/Db7)
+// ============================================================================
+
+// First 8 bars (32 beats)
+pattern chorus_vocal_8 {
+    Eb5:quarter(96); D5:eighth(92); C5:eighth(92); D5:quarter(94); C5:quarter(92);
+    Bb4:eighth(90); C5:eighth(92); Eb5:half.(96);
+    rest:quarter; D5:quarter(94); C5:quarter(92); D5:quarter(94);
+    C5:quarter(92); D5:eighth(94); C5:eighth(92); D5:quarter(94); C5:eighth(92); D5:eighth(94);
+    Eb5:quarter(96); D5:eighth(92); C5:eighth(92); D5:quarter(94); C5:quarter(92);
+    Bb4:eighth(90); C5:eighth(92); Eb5:half(96); G4:eighth(88); Bb4:eighth(90);
+    C5:quarter(94); C5:eighth(92); Bb4:eighth(90); C5:quarter(94); G4:eighth(88); Bb4:eighth(90);
+    C5:quarter(94); C5:eighth(92); Bb4:eighth(90); C5:quarter(94); Bb4:quarter(92);
+}
+
+// Second 8 bars - 1st Ending (D.S. to Verse 3)
+pattern chorus_vocal_second_8_end1 {
+    Bb4:quarter(90); rest:quarter; rest:half;
+    rest:half; rest:quarter; G4:eighth(88); Bb4:eighth(90);
+    C5:quarter(94); C5:eighth(92); Bb4:eighth(90); C5:quarter(94); G4:eighth(88); Bb4:eighth(90);
+    C5:quarter(94); C5:eighth(92); Bb4:eighth(90); C5:quarter(94); Bb4:quarter(92);
+    Bb4:quarter(90); rest:quarter; rest:half;
+    rest:whole;
+    rest:whole;
+    rest:whole;
+}
+
+// Second 8 bars - 2nd Ending (into Bridge)
+pattern chorus_vocal_second_8_end2 {
+    Bb4:quarter(90); rest:quarter; rest:half;
+    rest:half; rest:quarter; G4:eighth(88); Bb4:eighth(90);
+    C5:quarter(94); C5:eighth(92); Bb4:eighth(90); C5:quarter(94); G4:eighth(88); Bb4:eighth(90);
+    C5:quarter(94); C5:eighth(92); Bb4:eighth(90); C5:quarter(94); Bb4:quarter(92);
+    Bb4:quarter(90); rest:quarter; rest:half;
+    rest:whole;
+    rest:half; rest:quarter; G4:eighth(88); Bb4:eighth(90);
+    C5:quarter(94); C5:eighth(92); Bb4:eighth(90); C5:quarter(94); Bb4:eighth(92); C5:eighth(94);
+}
+
+// Chorus Keys: First 8 bars
+pattern chorus_keys_8 {
+    chord [C4, Eb4, G4, Eb5]:quarter(82); D5:eighth(76); C5:eighth(76); chord [C4, Eb4, G4, D5]:quarter(80); C5:quarter(78);
+    chord [Db4, Eb4, G4, Bb4]:eighth(80); C5:eighth(76); chord [Db4, Eb4, G4, Eb5]:half.(82);
+    chord [C4, F#4, A4]:quarter(82); D5:quarter(78); C5:quarter(76); D5:quarter(78);
+    chord [B3, F4, Ab4]:quarter(82); D5:eighth(78); C5:eighth(76); D5:quarter(78); C5:eighth(76); D5:eighth(78);
+    chord [C4, Eb4, G4, Eb5]:quarter(82); D5:eighth(76); C5:eighth(76); chord [C4, Eb4, G4, D5]:quarter(80); C5:quarter(78);
+    chord [Db4, Eb4, G4, Bb4]:eighth(80); C5:eighth(76); chord [Db4, Eb4, G4, Eb5]:half(82); G4:eighth(74); Bb4:eighth(76);
+    chord [C4, Eb4, Ab4]:quarter(82); C5:eighth(78); Bb4:eighth(76); chord [C4, Eb4, Ab4]:quarter(80); G4:eighth(74); Bb4:eighth(76);
+    chord [B3, F4, Bb4]:quarter(86); chord [B3, F4, Bb4]:eighth(82); chord [B3, F4, Bb4]:eighth(82);
+    chord [B3, F4, Ab4]:quarter(86); chord [B3, F4, Ab4]:quarter(84);
+}
+
+// Chorus Keys: Second 8 bars
+pattern chorus_keys_second_8 {
+    chord [C4, Eb4, G4]:quarter(80); G4:eighth(74); Eb4:eighth(74); G4:quarter(76); C5:quarter(78);
+    chord [Db4, Eb4, G4]:quarter(80); chord [Db4, Eb4, G4]:quarter(78); chord [Db4, Eb4, G4]:quarter(80); G4:eighth(74); Bb4:eighth(76);
+    chord [C4, F#4, A4]:quarter(82); C5:eighth(78); Bb4:eighth(76); C5:quarter(78); G4:eighth(74); Bb4:eighth(76);
+    chord [B3, F4, Ab4]:quarter(82); C5:eighth(78); Bb4:eighth(76); C5:quarter(78); Bb4:quarter(76);
+    chord [C4, Eb4, G4]:half(80); C5:quarter(78); G4:quarter(76);
+    chord [Db4, Eb4, G4]:quarter(80); chord [Db4, Eb4, G4]:quarter(78); chord [Db4, Eb4, G4]:half(80);
+    chord [C4, Eb4, Ab4]:quarter(82); chord [C4, Eb4, Ab4]:quarter(80); chord [C4, Eb4, Ab4]:half(82);
+    chord [B3, F4, Bb4]:eighth(86); chord [B3, F4, Bb4]:eighth(84); chord [B3, F4, Bb4]:eighth(86); chord [B3, F4, Bb4]:eighth(84);
+    chord [B3, F4, Ab4]:eighth(88); chord [B3, F4, Ab4]:eighth(86); chord [B3, F4, Ab4]:eighth(88); chord [B3, F4, Ab4]:eighth(86);
+}
+
+// Chorus Bass: 8 bars
+pattern chorus_bass_8 {
+    play bass_cm_groove;
+    play bass_eb7_bar;
+    play bass_d7_bar;
+    play bass_db7_bar;
+    play bass_cm_groove;
+    play bass_eb7_bar;
+    play bass_ab_bar;
+    play bass_g7_db7_bar;
+}
+
+// ============================================================================
+// INSTRUMENTAL BRIDGE PATTERNS (10 bars = 40 beats)
+// ============================================================================
+
+pattern bridge_strings_10 {
+    G5:whole(88);
+    F#5:half(88); Eb5:half(86);
+    D5:whole(86);
+    rest:whole;
+    G5:whole(92);
+    F#5:half(92); Eb5:half(90);
+    D5:whole(90);
+    rest:whole;
+    rest:whole;
+    rest:half; rest:quarter; C5:eighth(94); D5:eighth(96);
+}
+
+pattern bridge_keys_10 {
+    repeat 9 { rest:whole; }
+    rest:half; rest:quarter; C5:eighth(84); D5:eighth(86);
+}
+
+pattern bridge_bass_10 {
+    repeat 2 { C3:eighth(80); C3:eighth(76); C4:eighth(82); C4:eighth(78); }
+    repeat 2 { Eb3:eighth(80); Eb3:eighth(76); C4:eighth(82); C4:eighth(78); }
+    repeat 2 { D3:eighth(80); D3:eighth(76); C4:eighth(82); C4:eighth(78); }
+    repeat 2 { Db3:eighth(80); Db3:eighth(76); C4:eighth(82); C4:eighth(78); }
+    repeat 2 { C3:eighth(84); C3:eighth(80); C4:eighth(86); C4:eighth(82); }
+    repeat 2 { Eb3:eighth(84); Eb3:eighth(80); C4:eighth(86); C4:eighth(82); }
+    D3:eighth(84); D3:eighth(80); D3:eighth(84); D3:eighth(80); D3:eighth(84); C4:eighth(86); C4:eighth(86); C4:eighth(86);
+    repeat 8 { Db3:eighth(86); }
+    G2:quarter.(88); G2:eighth(84); G2:half(84);
+    C2:quarter.(90); C2:eighth(86); C2:half(86);
+}
+
+// ============================================================================
+// OUTRO PATTERNS (8 bars = 32 beats)
+// ============================================================================
+
+pattern outro_vocal_8 {
+    C5:eighth(92); Bb4:eighth(90); C5:eighth(92); Bb4:eighth(90); C5:eighth(92); Bb4:eighth(90); G4:quarter(92);
+    rest:quarter; Bb4:eighth(90); Ab4:eighth(88); G4:eighth(88); F4:eighth(86); G4:quarter(90);
+    rest:eighth; F4:eighth(86); A4:eighth(90); G4:eighth(88); F4:eighth(86); G4:eighth(88); F4:quarter(88);
+    rest:whole;
+    C5:eighth(92); Bb4:eighth(90); C5:eighth(92); Bb4:eighth(90); C5:eighth(92); Bb4:eighth(90); G4:quarter(92);
+    rest:quarter; Bb4:eighth(90); Ab4:eighth(88); G4:eighth(88); F4:eighth(86); G4:quarter(90);
+    rest:eighth; F4:eighth(86); Ab4:eighth(90); G4:eighth(88); F4:eighth(86); G4:eighth(88); F4:quarter(88);
+    play violin_hook_bar;
+}
+
+pattern outro_keys_8 {
+    chord [C4, Eb4, G4]:quarter(78); G4:eighth(74); F4:eighth(74); G4:eighth(76); F4:eighth(74); G4:quarter(76);
+    chord [Db4, Eb4, G4]:quarter(78); G4:eighth(74); F4:eighth(74); G4:eighth(76); F4:eighth(74); G4:quarter(76);
+    chord [C4, F#4, A4]:quarter(80); G4:eighth(76); F#4:eighth(74); G4:eighth(76); F#4:eighth(74); G4:quarter(76);
+    chord [B3, F4, Ab4]:half(80); rest:eighth; chord [F4, Bb4]:eighth(78); chord [F4, Bb4]:eighth(78); chord [F4, Bb4]:eighth(78);
+    chord [C4, Eb4, G4]:quarter(78); G4:eighth(74); F4:eighth(74); G4:eighth(76); F4:eighth(74); G4:quarter(76);
+    chord [Db4, Eb4, G4]:quarter(78); G4:eighth(74); F4:eighth(74); G4:eighth(76); F4:eighth(74); G4:quarter(76);
+    chord [C4, Eb4, Ab4]:quarter(80); Ab4:eighth(76); G4:eighth(74); Ab4:eighth(76); G4:eighth(74); Ab4:quarter(76);
+    rest:whole;
+}
+
+pattern outro_bass_8 {
+    play bass_cm_groove;
+    play bass_eb7_bar;
+    play bass_d7_bar;
+    play bass_db7_bar;
+    play bass_cm_groove;
+    play bass_eb7_bar;
+    play bass_ab_bar;
+    rest:whole;
+}
+
+// ============================================================================
+// PERCUSSION PATTERNS
+// ============================================================================
+
+pattern drum_verse_bar {
+    C2:eighth(40); C5:eighth(18); C4:eighth(36); C5:eighth(18);
+    C2:eighth(38); C2:eighth(30); C4:eighth(38); C5:eighth(20);
+}
+
+pattern drum_chorus_bar {
+    C2:eighth(48); C5:eighth(24); C4:eighth(44); C5:eighth(24);
+    C2:eighth(48); C2:eighth(36); C4:eighth(46); C5:eighth(26);
+}
+
+pattern drum_build_2bars {
+    repeat 8 { C4:eighth(34); }
+    repeat 4 { C4:eighth(40); } C3:sixteenth(44); C3:sixteenth(46); C4:eighth(52); rest:quarter;
+}
+
+pattern drum_bridge_bar {
+    C2:quarter(38); C5:quarter(20); C2:quarter(38); C5:quarter(22);
+}
+
+pattern drum_fill_bar {
+    C2:eighth(48); C4:eighth(44); C2:eighth(48); C4:eighth(46);
+    C3:sixteenth(48); C3:sixteenth(48); C3:eighth(52); C4:quarter(56);
+}
+
+// ============================================================================
+// 4 SYNCHRONIZED TRACKS (Total: 114 bars = 456 beats)
+// ============================================================================
+
+track "Vocal & High Strings" wave: strings env: organ {
+    // Intro (4 bars)
+    repeat 2 {
+        rest:whole;
+        play violin_hook_bar;
+    }
+
+    // Verse 1 & Verse 2 (16 bars)
+    repeat 2 {
+        play verse_vocal_6;
+        rest:whole;
+        play violin_hook_bar;
+    }
+
+    // Pre-Chorus 1 (10 bars)
+    play prechorus_vocal_10;
+
+    // Chorus 1 - 1st Ending (16 bars)
+    play chorus_vocal_8;
+    play chorus_vocal_second_8_end1;
+
+    // Verse 3 (8 bars)
+    play verse_vocal_6;
+    rest:whole;
+    play violin_hook_bar;
+
+    // Pre-Chorus 2 (10 bars)
+    play prechorus_vocal_10;
+
+    // Chorus 2 - 2nd Ending (16 bars)
+    play chorus_vocal_8;
+    play chorus_vocal_second_8_end2;
+
+    // Instrumental Bridge (10 bars)
+    play bridge_strings_10;
+
+    // Final Chorus x2 (16 bars)
+    repeat 2 { play chorus_vocal_8; }
+
+    // Outro (8 bars)
+    play outro_vocal_8;
+}
+
+track "Guitar & Keys Chords" wave: triangle env: pluck {
+    // Intro (4 bars)
+    repeat 2 {
+        play riff_guitar_bar;
+        rest:whole;
+    }
+
+    // Verse 1 & Verse 2 (16 bars)
+    repeat 2 {
+        play verse_keys_6;
+        play riff_guitar_bar;
+        rest:whole;
+    }
+
+    // Pre-Chorus 1 (10 bars)
+    play prechorus_keys_10;
+
+    // Chorus 1 (16 bars)
+    play chorus_keys_8;
+    play chorus_keys_second_8;
+
+    // Verse 3 (8 bars)
+    play verse_keys_6;
+    play riff_guitar_bar;
+    rest:whole;
+
+    // Pre-Chorus 2 (10 bars)
+    play prechorus_keys_10;
+
+    // Chorus 2 (16 bars)
+    play chorus_keys_8;
+    play chorus_keys_second_8;
+
+    // Bridge (10 bars)
+    play bridge_keys_10;
+
+    // Final Chorus x2 (16 bars)
+    repeat 2 { play chorus_keys_8; }
+
+    // Outro (8 bars)
+    play outro_keys_8;
+}
+
+track "Synth Bass" wave: saw env: pluck {
+    // Intro (4 bars)
+    repeat 2 {
+        play bass_intro_bar1;
+        rest:whole;
+    }
+
+    // Verse 1 & Verse 2 (16 bars)
+    repeat 2 { play verse_bass_8; }
+
+    // Pre-Chorus 1 (10 bars)
+    play prechorus_bass_10;
+
+    // Chorus 1 (16 bars)
+    repeat 2 { play chorus_bass_8; }
+
+    // Verse 3 (8 bars)
+    play verse_bass_8;
+
+    // Pre-Chorus 2 (10 bars)
+    play prechorus_bass_10;
+
+    // Chorus 2 (16 bars)
+    repeat 2 { play chorus_bass_8; }
+
+    // Bridge (10 bars)
+    play bridge_bass_10;
+
+    // Final Chorus x2 (16 bars)
+    repeat 2 { play chorus_bass_8; }
+
+    // Outro (8 bars)
+    play outro_bass_8;
+}
+
+track "Pop Beat & Drums" wave: noise env: pluck {
+    // Intro (4 bars - drums tacit for dramatic guitar/violin intro)
+    repeat 4 { rest:whole; }
+
+    // Verse 1 & Verse 2 (16 bars)
+    repeat 16 { play drum_verse_bar; }
+
+    // Pre-Chorus 1 (10 bars)
+    repeat 8 { play drum_verse_bar; }
+    play drum_build_2bars;
+
+    // Chorus 1 (16 bars)
+    repeat 15 { play drum_chorus_bar; }
+    play drum_fill_bar;
+
+    // Verse 3 (8 bars)
+    repeat 8 { play drum_verse_bar; }
+
+    // Pre-Chorus 2 (10 bars)
+    repeat 8 { play drum_verse_bar; }
+    play drum_build_2bars;
+
+    // Chorus 2 (16 bars)
+    repeat 15 { play drum_chorus_bar; }
+    play drum_fill_bar;
+
+    // Bridge (10 bars)
+    repeat 8 { play drum_bridge_bar; }
+    rest:whole;
+    play drum_fill_bar;
+
+    // Final Chorus x2 (16 bars)
+    repeat 15 { play drum_chorus_bar; }
+    play drum_fill_bar;
+
+    // Outro (8 bars - drums cut before final solo violin hook)
+    repeat 7 { play drum_chorus_bar; }
+    rest:whole;
+}

@@ -1,0 +1,5 @@
+// Error 14: Semantic Error - Volume exceeds maximum allowed value (100)
+tempo 110;
+track "Clipping" wave: square {
+    C4:quarter(150);
+}

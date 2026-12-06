@@ -1,0 +1,5 @@
+// Error 08: Syntax Error - Empty chord pitch list
+tempo 120;
+track "Empty Chord" wave: sine {
+    chord []:half(80);
+}

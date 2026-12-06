@@ -1,0 +1,7 @@
+// Error 15: Semantic Error - Transposed pitch exceeds B8 upper bound
+tempo 120;
+track "Out of Range" wave: strings {
+    transpose +24 {
+        G7:quarter(80);
+    }
+}

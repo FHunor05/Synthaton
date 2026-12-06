@@ -1,0 +1,24 @@
+// Test 08: Wolfgang Amadeus Mozart - Eine kleine Nachtmusik (G major)
+tempo 140;
+output "output/test_08_mozart_nachtmusik.wav";
+
+track "Strings Lead" wave: triangle env: pluck {
+    G4:quarter(95); rest:eighth; D4:eighth(85);
+    G4:quarter(95); rest:eighth; D4:eighth(85);
+    G4:eighth(90); D4:eighth(85); G4:eighth(90); B4:eighth(95);
+    D5:half(100);
+    C5:quarter(95); rest:eighth; A4:eighth(85);
+    C5:quarter(95); rest:eighth; A4:eighth(85);
+    C5:eighth(90); A4:eighth(85); F#4:eighth(85); A4:eighth(90);
+    D4:half(95);
+}
+
+track "Cello Bass" wave: sine env: pluck {
+    G2:quarter(70); rest:eighth; D2:eighth(65);
+    G2:quarter(70); rest:eighth; D2:eighth(65);
+    chord [G2, B2, D3]:half(70);
+    chord [G2, B2, D3]:half(75);
+    C3:quarter(70); rest:eighth; A2:eighth(65);
+    C3:quarter(70); rest:eighth; A2:eighth(65);
+    chord [D2, F#2, A2]:whole(75);
+}

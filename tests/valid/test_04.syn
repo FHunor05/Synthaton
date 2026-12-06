@@ -1,0 +1,294 @@
+// Test 04: Lady Gaga - Bad Romance (Marching Band Arrangement in G minor, 42 bars)
+// Transcribed from Jay Dawson / Jim Reed concert-pitch parts (Flute, Brass, Vibraphone, Bass, Percussion)
+tempo 128;
+output "output/test_04_bad_romance.wav";
+
+// ============================================================================
+// MELODY & HOOK PATTERNS
+// ============================================================================
+
+// Bars 1-3 (12 beats): Iconic opening synth/brass fanfare
+pattern intro_melody {
+    rest:half; C5:eighth(90); D5:eighth(90); Eb5:eighth(94); C5:eighth(90);
+    F5:quarter.(98); Eb5:eighth(92); F5:eighth(94); Eb5:eighth(92); D5:quarter(94);
+    D5:quarter.(94); C5:eighth(90); D5:quarter(92); Eb5:quarter(94);
+}
+
+// Bars 5 & 29 (4 beats): Powerful fff syncopated hit
+pattern fff_hit_bar {
+    rest:quarter; rest:eighth; G5:quarter.(100); F5:eighth(100); rest:eighth;
+}
+
+// 4 bars (16 beats): "Ra-ra-ah-ah-ah! Ro-ma-ro-ma-ma! Ga-ga-ooh-la-la! Want your bad romance!"
+pattern rara_4bars {
+    G4:quarter(92); G4:quarter(92); D5:eighth(95); D5:eighth(95); Eb5:eighth(96); D5:eighth(94);
+    rest:eighth; G4:eighth(90); G4:quarter(92); D5:eighth(95); D5:eighth(95); Eb5:eighth(96); D5:eighth(94);
+    G4:quarter(92); G4:quarter(92); D5:eighth(95); D5:eighth(95); Eb5:eighth(96); D5:eighth(94);
+    rest:eighth; Bb4:eighth(94); Bb4:eighth(94); G4:eighth(92); Bb4:eighth(94); G4:eighth(92); A4:quarter(96);
+}
+
+// Bar 19 (4 beats): Syncopated melodic fill
+pattern bar19_fill {
+    F#5:sixteenth(90); G5:eighth.(92); D5:sixteenth(88); Eb5:eighth.(90);
+    D5:eighth(90); Bb4:eighth(86); C5:eighth(88); D5:eighth(90);
+}
+
+// Bars 14-21 (32 beats): Verse melody ("I want your ugly, I want your disease...")
+pattern verse_8bars {
+    rest:eighth; G4:eighth(84); G4:eighth(84); F4:eighth(82); G4:quarter(86); G4:quarter(86);
+    A4:eighth(88); G4:eighth(86); F4:quarter(84); G4:eighth(86); F4:quarter.(84);
+    rest:eighth; G4:eighth(84); G4:eighth(84); F4:eighth(82); G4:eighth(84); G4:eighth(84); G4:eighth(84); F4:eighth(82);
+    A4:eighth(88); G4:eighth(86); F4:eighth(84); G4:eighth(86); F4:eighth(84); D4:eighth(82); F4:eighth(84); G4:eighth(86);
+    G4:half.(86); rest:quarter;
+    F#4:sixteenth(88); G4:eighth.(90); D4:sixteenth(86); Eb4:eighth.(88); D4:eighth(88); Bb3:eighth(84); C4:eighth(86); D4:eighth(88);
+    rest:quarter; G4:eighth(84); F4:eighth(82); G4:eighth(84); F4:eighth(82); G4:quarter(86);
+    D4:half.(88); rest:quarter;
+}
+
+// Bars 22-28 (28 beats): Chorus melody ("I want your love and I want your revenge...")
+pattern chorus_7bars {
+    rest:eighth; D5:eighth(95); D5:eighth(95); D5:eighth(95); D5:quarter(98); C5:quarter(95);
+    C5:eighth(94); C5:eighth(94); C5:eighth(94); Bb4:eighth(92); A4:quarter.(94); Bb4:eighth(92);
+    Bb4:eighth(92); Bb4:eighth(92); Bb4:eighth(92); Bb4:eighth(92); C5:quarter(96); A4:eighth(92); G4:eighth(90);
+    G4:half(92); rest:half;
+    rest:eighth; D5:eighth(95); D5:eighth(95); D5:eighth(95); D5:quarter(98); C5:quarter(95);
+    C5:eighth(94); C5:eighth(94); C5:eighth(94); Bb4:eighth(92); A4:quarter.(94); Bb4:eighth(92);
+    Bb4:eighth(94); Bb4:eighth(94); Bb4:eighth(94); Bb4:eighth(94); C#5:quarter(98); A4:eighth(94); G4:eighth(92);
+}
+
+// ============================================================================
+// VIBRAPHONE & CHORD HARMONY PATTERNS
+// ============================================================================
+
+// Bars 10-13 & 34-37 (16 beats): Octave mallet stabs
+pattern vibe_rara_4 {
+    chord [G3, G4]:quarter(74); chord [G3, G4]:quarter(74); chord [D4, D5]:eighth(76); chord [D4, D5]:eighth(76); chord [Eb4, Eb5]:eighth(78); chord [D4, D5]:eighth(76);
+    rest:eighth; chord [G3, G4]:eighth(72); chord [G3, G4]:quarter(74); chord [D4, D5]:eighth(76); chord [D4, D5]:eighth(76); chord [Eb4, Eb5]:eighth(78); chord [D4, D5]:eighth(76);
+    chord [G3, G4]:quarter(74); chord [G3, G4]:quarter(74); chord [D4, D5]:eighth(76); chord [D4, D5]:eighth(76); chord [Eb4, Eb5]:eighth(78); chord [D4, D5]:eighth(76);
+    rest:eighth; chord [Bb3, Bb4]:eighth(76); chord [Bb3, Bb4]:eighth(76); chord [G3, G4]:eighth(74); chord [Bb3, Bb4]:eighth(76); chord [G3, G4]:eighth(74); chord [A3, A4]:quarter(76);
+}
+
+// Bars 22-28 (28 beats): Chorus chords (Eb -> F -> Gm -> Eb -> F -> D7/F#)
+pattern vibe_chorus_7 {
+    chord [G4, Bb4, D5]:half(74); chord [G4, Bb4, D5]:eighth(74); chord [G4, Bb4, D5]:quarter(76); chord [G4, Bb4, C5]:eighth(74);
+    chord [A4, C5]:eighth(74); chord [A4, C5]:eighth(74); chord [A4, C5]:eighth(74); chord [G4, Bb4]:eighth(74); chord [F4, A4]:quarter.(76); chord [G4, Bb4]:eighth(74);
+    chord [G4, Bb4]:eighth(74); chord [G4, Bb4]:eighth(74); chord [G4, Bb4]:eighth(74); chord [G4, Bb4]:eighth(74); chord [A4, C5]:quarter(76); chord [F4, A4]:eighth(74); chord [D4, G4]:eighth(74);
+    chord [D4, G4]:half(74); rest:half;
+    rest:eighth; chord [G4, Bb4, D5]:eighth(74); chord [G4, Bb4, D5]:eighth(74); chord [G4, Bb4, D5]:eighth(74); chord [G4, Bb4, D5]:quarter(76); chord [G4, Bb4, C5]:quarter(74);
+    chord [A4, C5]:eighth(74); chord [A4, C5]:eighth(74); chord [A4, C5]:eighth(74); chord [G4, Bb4]:eighth(74); chord [F4, A4]:quarter.(76); chord [G4, Bb4]:eighth(74);
+    chord [G4, Bb4]:eighth(76); chord [G4, Bb4]:eighth(76); chord [G4, Bb4]:eighth(76); chord [G4, Bb4]:eighth(76); chord [F#4, A4, C#5]:quarter(80); rest:quarter;
+}
+
+// ============================================================================
+// ELECTRIC BASS & TUBA PATTERNS
+// ============================================================================
+
+// Bars 14-21 (32 beats): Syncopated verse bassline
+pattern bass_verse_8 {
+    G2:eighth(76); G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76);
+    rest:eighth; F2:eighth(76); rest:eighth; F2:eighth(76); rest:eighth; D2:eighth(76); rest:eighth; D2:eighth(76);
+    G2:eighth(76); G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76);
+    rest:eighth; F2:eighth(76); rest:eighth; F2:eighth(76); rest:eighth; D2:eighth(76); rest:eighth; D2:eighth(76);
+    G2:eighth(76); G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76);
+    rest:eighth; F2:eighth(78); rest:eighth; F2:eighth(78); rest:eighth; Bb2:eighth(78); rest:eighth; C3:eighth(78);
+    G2:eighth(76); G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76); rest:eighth; G2:eighth(76);
+    D2:half.(82); rest:quarter;
+}
+
+// Bars 22-29 (32 beats): Driving chorus bass (Eb -> F -> Gm -> Eb -> F -> F# -> G)
+pattern bass_chorus_8 {
+    Eb2:half.(84); Eb2:quarter(84);
+    F2:half.(84); F2:quarter(84);
+    G2:half(84); D2:quarter(82); F2:eighth(84); G2:eighth(84);
+    G2:half(84); G2:quarter(82); F2:quarter(82);
+    Eb2:half.(84); Eb2:quarter(84);
+    F2:half.(84); F2:quarter(84);
+    F#2:half(86); F#2:quarter(86); F#2:eighth(86); G2:eighth(88);
+    G2:quarter(86); rest:eighth; G2:quarter.(92); F2:eighth(92); rest:eighth;
+}
+
+// ============================================================================
+// MARCHING PERCUSSION PATTERNS
+// ============================================================================
+
+pattern drum_intro_bar {
+    rest:quarter; C3:sixteenth(42); C3:sixteenth(42); C3:eighth(48);
+    C2:eighth(46); C2:eighth(44); C2:eighth(46); C2:eighth(48);
+}
+
+pattern drum_beat_bar {
+    C2:eighth(44); C5:eighth(22); C4:eighth(40); C5:eighth(22);
+    C2:eighth(44); C5:eighth(22); C4:eighth(42); C5:eighth(24);
+}
+
+pattern drum_four_floor {
+    C2:quarter(40); C2:quarter(40); C2:quarter(40); C2:quarter(40);
+}
+
+pattern drum_verse_bar {
+    C2:eighth(38); C2:eighth(32); C4:quarter(36);
+    C2:eighth(38); rest:eighth; C4:quarter(36);
+}
+
+pattern drum_fill_bar {
+    C3:sixteenth(44); C3:sixteenth(40); C3:sixteenth(44); C3:sixteenth(40);
+    C3:eighth(46); C4:eighth(52); rest:quarter; C4:eighth(56); rest:eighth;
+}
+
+// ============================================================================
+// 5 SYNCHRONIZED TRACKS (Total: 42 bars = 168 beats)
+// ============================================================================
+
+track "Flute & High Lead" wave: triangle env: organ {
+    // Bars 1-5: Intro fanfare
+    transpose +12 { play intro_melody; }
+    rest:whole;
+    play fff_hit_bar;
+
+    // Bars 6-13: Tacet 4 bars, then high octave Ra-ra entry
+    repeat 4 { rest:whole; }
+    transpose +12 { play rara_4bars; }
+
+    // Bars 14-21: Verse rests + Bar 19 fill
+    repeat 5 { rest:whole; }
+    play bar19_fill;
+    repeat 2 { rest:whole; }
+
+    // Bars 22-29: Soaring Chorus + fff hit
+    transpose +12 { play chorus_7bars; }
+    play fff_hit_bar;
+
+    // Bars 30-37: Tacet 4 bars, then high octave Ra-ra return
+    repeat 4 { rest:whole; }
+    transpose +12 { play rara_4bars; }
+
+    // Bars 38-42: Climax build & final fff chord
+    rest:whole;
+    rest:half; rest:eighth; D6:eighth(94); Eb6:eighth(96); F6:eighth(98);
+    G6:half.(100); G6:eighth(100); rest:eighth;
+    rest:eighth; chord [Bb5, Bb6]:eighth(100); chord [Bb5, Bb6]:eighth(100); chord [G5, G6]:eighth(100);
+    chord [Bb5, Bb6]:eighth(100); chord [G5, G6]:eighth(100); chord [A5, A6]:quarter(100);
+    chord [G5, G6]:quarter(100); rest:quarter; rest:half;
+}
+
+track "Brass Lead & Verse" wave: saw env: organ {
+    // Bars 1-5
+    play intro_melody;
+    D4:quarter(90); D4:eighth(88); D4:eighth(88); D4:quarter(90); C4:quarter(88);
+    transpose -12 { play fff_hit_bar; }
+
+    // Bars 6-13
+    play rara_4bars;
+    play rara_4bars;
+
+    // Bars 14-21: Verse
+    play verse_8bars;
+
+    // Bars 22-29: Chorus
+    play chorus_7bars;
+    transpose -12 { play fff_hit_bar; }
+
+    // Bars 30-37
+    play rara_4bars;
+    play rara_4bars;
+
+    // Bars 38-42: Outro build & final chord
+    rest:half; rest:eighth; Bb4:eighth(86); C5:eighth(88); D5:eighth(90);
+    D5:half.(94); D5:eighth(94); rest:eighth;
+    Eb5:half.(98); Eb5:eighth(98); rest:eighth;
+    rest:eighth; Bb4:eighth(100); Bb4:eighth(100); G4:eighth(100); Bb4:eighth(100); G4:eighth(100); A4:quarter(100);
+    chord [G4, Bb4, D5]:quarter(100); rest:quarter; rest:half;
+}
+
+track "Vibraphone & Chords" wave: strings env: pluck {
+    // Bars 1-5: Driving Eb & F chords + Bar 5 flourish
+    rest:whole;
+    repeat 8 { chord [Bb4, Eb5, G5]:eighth(72); }
+    repeat 8 { chord [A4, C5, F5]:eighth(72); }
+    rest:whole;
+    D4:eighth(76); G4:eighth(78); Bb4:eighth(82); chord [D5, G5, Bb5]:quarter.(90); chord [C5, F5, A5]:eighth(90); rest:eighth;
+
+    // Bars 6-13
+    repeat 4 { rest:whole; }
+    play vibe_rara_4;
+
+    // Bars 14-21
+    repeat 5 { rest:whole; }
+    transpose -12 { play bar19_fill; }
+    repeat 2 { rest:whole; }
+
+    // Bars 22-29
+    play vibe_chorus_7;
+    D4:eighth(76); G4:eighth(78); Bb4:eighth(82); chord [D5, G5, Bb5]:quarter.(90); chord [C5, F5, A5]:eighth(90); rest:eighth;
+
+    // Bars 30-37
+    repeat 4 { rest:whole; }
+    play vibe_rara_4;
+
+    // Bars 38-42
+    repeat 3 { rest:whole; }
+    rest:eighth; chord [Bb4, Bb5]:eighth(90); chord [Bb4, Bb5]:eighth(90); chord [G4, G5]:eighth(88);
+    chord [Bb4, Bb5]:eighth(90); chord [G4, G5]:eighth(88); chord [A4, A5]:quarter(92);
+    chord [G4, Bb4, D5, G5]:quarter(95); rest:quarter; rest:half;
+}
+
+track "Tuba & Electric Bass" wave: saw env: pluck {
+    // Bars 1-5
+    rest:whole;
+    Eb2:whole(84);
+    F2:whole(84);
+    F#2:half(84); F#2:quarter.(84); G2:eighth(86);
+    G2:quarter(86); rest:eighth; G2:quarter.(92); F2:eighth(92); rest:eighth;
+
+    // Bars 6-13
+    transpose -24 { play rara_4bars; }
+    transpose -24 { play rara_4bars; }
+
+    // Bars 14-21
+    play bass_verse_8;
+
+    // Bars 22-29
+    play bass_chorus_8;
+
+    // Bars 30-37
+    transpose -24 { play rara_4bars; }
+    transpose -24 { play rara_4bars; }
+
+    // Bars 38-42
+    Eb2:half.(84); Eb2:eighth(84); rest:eighth;
+    F2:half.(88); F2:eighth(88); rest:eighth;
+    F#2:half.(94); F#2:eighth(94); rest:eighth;
+    rest:eighth; Bb2:eighth(96); Bb2:eighth(96); G2:eighth(96); Bb2:eighth(96); G2:eighth(96); A2:quarter(96);
+    chord [G1, G2]:quarter(100); rest:quarter; rest:half;
+}
+
+track "Marching Percussion" wave: noise env: pluck {
+    // Bars 1-5
+    play drum_intro_bar;
+    repeat 3 { play drum_beat_bar; }
+    play drum_fill_bar;
+
+    // Bars 6-13
+    repeat 4 { play drum_four_floor; }
+    repeat 3 { play drum_beat_bar; }
+    play drum_fill_bar;
+
+    // Bars 14-21
+    repeat 7 { play drum_verse_bar; }
+    repeat 8 { C3:eighth(36); }
+
+    // Bars 22-29
+    repeat 7 { play drum_beat_bar; }
+    play drum_fill_bar;
+
+    // Bars 30-37
+    repeat 4 { play drum_four_floor; }
+    repeat 4 { play drum_beat_bar; }
+
+    // Bars 38-42
+    C2:quarter(44); rest:quarter; C2:eighth(42); C2:eighth(44); rest:quarter;
+    C2:quarter(50); rest:quarter; C2:eighth(48); C2:eighth(50); rest:quarter;
+    repeat 4 { C3:sixteenth(52); C3:sixteenth(48); C3:sixteenth(52); C3:sixteenth(48); }
+    rest:eighth; C4:eighth(56); C4:eighth(56); C2:eighth(56); C4:eighth(56); C2:eighth(56); C4:quarter(60);
+    C2:quarter(68); rest:quarter; rest:half;
+}

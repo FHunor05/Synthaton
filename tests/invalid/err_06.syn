@@ -1,0 +1,6 @@
+// Error 06: Syntax Error - Program must contain at least one track
+tempo 120;
+pattern orphan {
+    C4:quarter;
+    G4:quarter;
+}

@@ -1,0 +1,111 @@
+// Game of Thrones Main Theme (C minor, 3/4 feel) - Synthaton v2.0 Demo
+tempo 168;
+output "output/game_of_thrones.wav";
+
+// --- Reusable rhythmic ostinato patterns (1 bar = 3.0 beats = half.) ---
+pattern ost_cm {
+    G3:quarter(72);
+    C3:quarter(68);
+    Eb3:eighth(65);
+    F3:eighth(65);
+}
+
+pattern ost_gm {
+    D3:quarter(72);
+    G2:quarter(68);
+    Bb2:eighth(65);
+    C3:eighth(65);
+}
+
+pattern ost_bb {
+    F3:quarter(72);
+    Bb2:quarter(68);
+    D3:eighth(65);
+    Eb3:eighth(65);
+}
+
+pattern ostinato_cycle {
+    repeat 4 { play ost_cm; }
+    repeat 4 { play ost_gm; }
+    repeat 4 { play ost_bb; }
+    repeat 4 { play ost_cm; }
+}
+
+// --- Iconic 16-bar cello melody ---
+pattern main_theme {
+    // Phrase 1 (Cm -> Gm)
+    G4:half.(95);
+    C4:half.(90);
+    Eb4:eighth(90); F4:eighth(90); G4:half(95);
+    C4:half(90); Eb4:eighth(85); F4:eighth(85);
+    D4:half.(95);
+    D4:half.(80);
+    rest:half.;
+    rest:half.;
+
+    // Phrase 2 (Bb -> Cm)
+    F4:half.(95);
+    Bb3:half.(90);
+    Eb4:eighth(90); D4:eighth(90); F4:half(95);
+    Bb3:half(90); Eb4:eighth(85); D4:eighth(85);
+    C4:half.(95);
+    C4:half.(80);
+    rest:half.;
+    rest:half.;
+}
+
+// --- 16-bar bass harmony ---
+pattern bass_cycle {
+    repeat 4 { chord [C2, G2]:half.(70); }
+    repeat 4 { chord [G2, D3]:half.(70); }
+    repeat 4 { chord [Bb1, F2]:half.(70); }
+    repeat 4 { chord [C2, G2]:half.(70); }
+}
+
+// --- 1-bar war drum rhythm ---
+pattern drum_bar {
+    C2:eighth(42);
+    rest:eighth;
+    C2:eighth(22);
+    rest:eighth;
+    C2:eighth(32);
+    C2:eighth(25);
+}
+
+// --- Tracks (all synchronized to 38 bars = 114 beats) ---
+track "Cello Lead" wave: saw env: pad {
+    repeat 4 { rest:half.; }
+    play main_theme;
+    transpose +12 {
+        play main_theme;
+    }
+    C5:half.(100);
+    C5:half.(70);
+}
+
+track "Ostinato Strings" wave: triangle env: pluck {
+    repeat 4 { play ost_cm; }
+    play ostinato_cycle;
+    transpose +12 {
+        play ostinato_cycle;
+    }
+    chord [C3, G3, C4]:half.(85);
+    rest:half.;
+}
+
+track "Bass Harmony" wave: sine env: pad {
+    repeat 4 { C2:half.(60); }
+    play bass_cycle;
+    play bass_cycle;
+    chord [C2, G2, C3]:half.(85);
+    chord [C2, G2, C3]:half.(60);
+}
+
+track "War Drums" wave: noise env: pluck {
+    repeat 4 { rest:half.; }
+    repeat 16 { play drum_bar; }
+    repeat 16 { play drum_bar; }
+    C2:quarter(55);
+    rest:half;
+    rest:half.;
+}

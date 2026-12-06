@@ -1,0 +1,76 @@
+// Test 09: John Williams - The Imperial March (Full Main Theme in G minor)
+tempo 104;
+output "output/test_09_imperial_march.wav";
+
+// --- Section A (4 bars = 16 beats) ---
+pattern march_a {
+    G4:quarter(95); G4:quarter(95); G4:quarter(95); Eb4:eighth.(90); Bb4:sixteenth(85);
+    G4:quarter(95); Eb4:eighth.(90); Bb4:sixteenth(85); G4:half(100);
+    D5:quarter(95); D5:quarter(95); D5:quarter(95); Eb5:eighth.(95); Bb4:sixteenth(85);
+    Gb4:quarter(95); Eb4:eighth.(90); Bb4:sixteenth(85); G4:half(100);
+}
+
+// --- Section B first half (2 bars = 8 beats) ---
+pattern march_b_head {
+    G5:quarter(100); G4:eighth.(85); G4:sixteenth(85); G5:quarter(100); Gb5:eighth.(90); F5:sixteenth(90);
+    E5:sixteenth(90); Eb5:sixteenth(90); E5:eighth(90); rest:eighth; Ab4:eighth(85);
+    Db5:quarter(95); C5:eighth.(90); B4:sixteenth(90);
+}
+
+// --- Section B ending 1 (2 bars = 8 beats) ---
+pattern march_b_end1 {
+    Bb4:sixteenth(90); A4:sixteenth(90); Bb4:eighth(90); rest:eighth; Eb4:eighth(85);
+    Gb4:quarter(95); Eb4:eighth.(90); Gb4:sixteenth(85);
+    Bb4:quarter(95); G4:eighth.(90); Bb4:sixteenth(85); D5:half(100);
+}
+
+// --- Section B ending 2 (2 bars = 8 beats, resolves to G4) ---
+pattern march_b_end2 {
+    Bb4:sixteenth(90); A4:sixteenth(90); Bb4:eighth(90); rest:eighth; Eb4:eighth(85);
+    Gb4:quarter(95); Eb4:eighth.(90); Bb4:sixteenth(85);
+    G4:quarter(95); Eb4:eighth.(90); Bb4:sixteenth(85); G4:half(100);
+}
+
+// --- 1-bar rhythmic bass ostinato ---
+pattern bass_march {
+    G2:quarter(72); G2:quarter(72); G2:quarter(72); Eb2:eighth.(68); Bb2:sixteenth(65);
+}
+
+// --- 1-bar military snare pattern ---
+pattern snare_bar {
+    C4:eighth(32); C4:sixteenth(22); C4:sixteenth(22);
+    C4:quarter(38);
+    C4:eighth(32); C4:sixteenth(22); C4:sixteenth(22);
+    C4:quarter(38);
+}
+
+// --- Tracks (synchronized to 15 bars = 60 beats) ---
+track "Brass Lead" wave: saw env: organ {
+    // 2-bar intro rest
+    rest:whole;
+    rest:whole;
+    // Full theme: A -> B1 -> B2
+    play march_a;
+    play march_b_head;
+    play march_b_end1;
+    play march_b_head;
+    play march_b_end2;
+    // Final dramatic chord
+    chord [G3, Bb3, D4, G4]:whole(100);
+}
+
+track "Low Brass" wave: triangle env: pluck {
+    repeat 2 { play bass_march; }
+    repeat 4 { play bass_march; }
+    repeat 4 {
+        chord [G2, D3]:half(68);
+        chord [Eb2, Bb2]:half(68);
+    }
+    repeat 4 { play bass_march; }
+    chord [G1, D2, G2]:whole(85);
+}
+
+track "Imperial Snare" wave: noise env: pluck {
+    repeat 14 { play snare_bar; }
+    C4:quarter(50); rest:half.;
+}

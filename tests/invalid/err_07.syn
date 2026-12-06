@@ -1,0 +1,7 @@
+// Error 07: Syntax Error - Unclosed nested repeat block
+tempo 120;
+track "Unclosed" wave: triangle {
+    repeat 2 {
+        C4:quarter(80);
+        G4:quarter(80);
+}

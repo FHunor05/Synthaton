@@ -1,0 +1,6 @@
+// Error 04: Syntax Error - Missing semicolon after note statement
+tempo 120;
+track "Missing Semicolon" wave: sine {
+    C4:quarter(80)
+    E4:quarter(80);
+}

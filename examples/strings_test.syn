@@ -1,0 +1,19 @@
+// Clean bowed string ensemble test (Violin + Cello)
+tempo 96;
+output "output/strings_test.wav";
+
+track "Violin Solo" wave: strings env: pad {
+    G4:half.(95);
+    C4:half.(90);
+    Eb4:eighth(88); F4:eighth(90); G4:half(95);
+    C4:half(90); Eb4:eighth(85); F4:eighth(88);
+    D4:whole(95);
+}
+
+track "Cello Section" wave: strings env: organ {
+    chord [C2, G2, C3]:half.(75);
+    chord [C2, G2, C3]:half.(75);
+    chord [Eb2, Bb2, Eb3]:half(75);
+    chord [C2, G2, C3]:half(75);
+    chord [G2, D3, G3]:whole(80);
+}

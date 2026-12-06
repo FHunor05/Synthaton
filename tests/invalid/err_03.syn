@@ -1,0 +1,6 @@
+// Error 03: Lexical Error - Invalid symbol '#' (comments must use '//')
+# Wrong comment syntax
+tempo 120;
+track "Lead" {
+    C4:quarter;
+}
